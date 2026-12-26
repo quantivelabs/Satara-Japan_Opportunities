@@ -1,0 +1,20 @@
+# Exclude raw downloaded spreadsheets and earlier v1 draft
+*.xlsx
+*.xls
+*.csv
+satara_japan_opportunity_deck.html
+
+# Never upload personal resumes or LinkedIn exports
+*[Rr]esume*
+*[Cc][Vv]*
+*[Ll]inked[Ii]n*
+
+# Never upload secrets, environment files, or keys
+.env
+.env.*
+*secret*
+*token*
+*.pem
+*.key
+.DS_Store
+Thumbs.db

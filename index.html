@@ -1,0 +1,3169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satara–Japan Executive Deck v2 | Rakshak Pratishthan</title>
+  <style>
+    :root {
+      --bg: #030305;
+      --bg-elev: #0c0e14;
+      --card: rgba(14, 17, 25, 0.92);
+      --card-solid: #0e1119;
+      --border: #262c3a;
+      --border-hi: #3a4459;
+      --text: #ffffff;
+      --text-soft: #e2e8f0;
+      --muted: #cbd5e1;
+      --saffron: #f97316;
+      --gold: #facc15;
+      --royal: #3b82f6;
+      --teal: #2dd4bf;
+      --emerald: #4ade80;
+      --violet: #a78bfa;
+      --radius: 18px;
+      --base: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: var(--base);
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      /* Subtle Rakshak Pratishthan-inspired saffron/gold + royal navy corporate ambience (no logo) */
+      background-image:
+        radial-gradient(ellipse 65% 45% at 88% -6%, rgba(249, 115, 22, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 8% 12%, rgba(59, 130, 246, 0.18), transparent 65%),
+        radial-gradient(ellipse 45% 35% at 50% 108%, rgba(250, 204, 21, 0.10), transparent 65%),
+        linear-gradient(135deg, rgba(249, 115, 22, 0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(249, 115, 22, 0.03) 25%, transparent 25%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 12 L100 28 V60 C100 84 82 100 60 108 C38 100 20 84 20 60 V28 Z' fill='none' stroke='%23f97316' stroke-opacity='0.045' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: auto, auto, auto, 80px 80px, 80px 80px, 180px 180px;
+      color: var(--text);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Top auto-play saffron progress bar */
+    .progress-rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      z-index: 100;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--saffron), var(--gold), var(--royal));
+      transition: width 0.25s linear;
+    }
+
+    .shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Corporate Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(10, 12, 18, 0.92);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--saffron);
+      border-radius: 16px;
+      padding: 10px 18px;
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-bar {
+      width: 5px;
+      height: 36px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--saffron), var(--gold));
+      flex-shrink: 0;
+    }
+    .brand-kicker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--saffron);
+    }
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    button.btn {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    button.btn:hover {
+      border-color: var(--saffron);
+      color: var(--text);
+      background: rgba(249, 115, 22, 0.14);
+    }
+    button.btn.active {
+      background: linear-gradient(135deg, var(--saffron), #ea580c);
+      border-color: var(--saffron);
+      color: #000000;
+      font-weight: 800;
+    }
+    button.btn.primary {
+      background: linear-gradient(135deg, var(--gold), var(--saffron));
+      border-color: transparent;
+      color: #000000;
+      font-weight: 800;
+    }
+    button.btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .vsep {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* Slide meta bar */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .meta-row strong { color: var(--gold); }
+
+    /* Slides */
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+      animation: slideIn 0.32s ease;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold) 42%, var(--royal));
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide.hidden { display: none; }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      margin-bottom: 8px;
+    }
+    .pill.blue {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .pill.green {
+      background: rgba(74, 222, 128, 0.15);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .pill.gold {
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    h2.slide-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .slide-sub {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 920px;
+    }
+
+    /* Recipient badge */
+    .exec-badge {
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.14), rgba(14, 17, 25, 0.95));
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
+      min-width: 270px;
+    }
+    .exec-badge .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .exec-badge .name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .exec-badge .org {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--saffron);
+    }
+    .exec-badge .loc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; }
+    .grid-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .grid-5-7, .grid-7-5 { grid-template-columns: 1fr; }
+      .slide { padding: 20px; }
+    }
+
+    /* KPI Card */
+    .kpi {
+      background: linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--saffron);
+    }
+    .kpi.blue { border-left-color: var(--royal); }
+    .kpi.teal { border-left-color: var(--teal); }
+    .kpi.gold { border-left-color: var(--gold); }
+    .kpi .k-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi .k-val {
+      font-size: 2rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 2px;
+      color: var(--text);
+    }
+    .kpi .k-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Panel */
+    .panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel.accent-saffron { border-top: 3px solid var(--saffron); }
+    .panel.accent-blue { border-top: 3px solid var(--royal); }
+    .panel.accent-teal { border-top: 3px solid var(--teal); }
+    .panel.accent-gold { border-top: 3px solid var(--gold); }
+    .panel.highlight {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.13), rgba(59, 130, 246, 0.09));
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title.blue { color: #93c5fd; }
+    .panel-title.teal { color: #5eead4; }
+    .panel-title.green { color: #86efac; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 640px;
+    }
+    thead th {
+      background: #141824;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-hi);
+    }
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-soft);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(249, 115, 22, 0.08); }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+    a.portal-link { color: #93c5fd; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    a.portal-link:hover { color: var(--gold); }
+
+    /* Lists */
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; color: var(--text-soft); }
+    ul.clean li { padding-left: 18px; position: relative; }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.58em;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      background: var(--saffron);
+      transform: rotate(45deg);
+    }
+    ul.clean.blue li::before { background: var(--royal); }
+    ul.clean.teal li::before { background: var(--teal); }
+    ul.clean.green li::before { background: var(--emerald); }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .legend-item:hover { border-color: var(--border-hi); background: rgba(255,255,255,0.06); }
+    .legend-left { display: flex; align-items: center; gap: 9px; }
+    .swatch { width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0; }
+
+    /* SVG Charts */
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { display: block; width: 100%; height: auto; }
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .donut-svg { width: 210px; height: 210px; flex-shrink: 0; }
+
+    /* Bottom Footer Nav */
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 2px;
+    }
+    .dots { display: flex; align-items: center; gap: 8px; }
+    .dot {
+      height: 10px;
+      width: 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border-hi);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dot.active {
+      width: 36px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .foot-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Filter buttons */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* Print — Guaranteed Full-Color, Zero Blank Pages (5 A4 Landscape Slides) */
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+    @media print {
+      :root { --base: 12.5px; }
+      html {
+        font-size: 12.5px !important;
+        background: #ffffff !important;
+        scroll-behavior: auto !important;
+      }
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+      }
+      body {
+        min-height: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print, .progress-rail, .topbar, .meta-row, .bottom-nav {
+        display: none !important;
+      }
+      .shell {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .slide,
+      .slide.hidden {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        overflow: visible !important;
+        position: relative !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 14px !important;
+        padding: 16px 22px !important;
+        margin: 0 0 8mm 0 !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: page !important;
+        page-break-after: always !important;
+      }
+      .slide:last-of-type {
+        margin-bottom: 0 !important;
+        break-after: auto !important;
+        page-break-after: auto !important;
+      }
+      .slide > * + * {
+        margin-top: 10px !important;
+      }
+      .slide[data-page="5"] {
+        padding: 13px 20px !important;
+      }
+      .slide[data-page="5"] .donut-wrap {
+        gap: 10px !important;
+      }
+      .slide[data-page="5"] .donut-wrap svg {
+        width: 145px !important;
+        height: 145px !important;
+      }
+      .slide[data-page="5"] .panel {
+        padding: 10px 13px !important;
+      }
+      .slide[data-page="5"] ul.clean {
+        font-size: 0.84rem !important;
+        gap: 5px !important;
+      }
+      .slide[data-page="5"] .foot-note {
+        padding-top: 6px !important;
+        font-size: 0.72rem !important;
+      }
+      .slide[data-page="6"],
+      .slide[data-page="7"] {
+        padding: 13px 20px !important;
+      }
+      .slide[data-page="6"] .panel,
+      .slide[data-page="7"] .panel {
+        padding: 10px 13px !important;
+        gap: 6px !important;
+      }
+      .slide[data-page="6"] .donut-wrap svg {
+        width: 145px !important;
+        height: 145px !important;
+      }
+      .slide[data-page="6"] table,
+      .slide[data-page="7"] table {
+        font-size: 0.78rem !important;
+      }
+      .slide[data-page="6"] tbody td,
+      .slide[data-page="7"] tbody td {
+        padding: 5px 9px !important;
+      }
+      .slide[data-page="6"] thead th,
+      .slide[data-page="7"] thead th {
+        padding: 6px 9px !important;
+      }
+      .slide[data-page="6"] .foot-note,
+      .slide[data-page="7"] .foot-note {
+        padding-top: 5px !important;
+        font-size: 0.7rem !important;
+      }
+      .slide[data-page="6"] .slide-head {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+      }
+      .slide[data-page="6"] .slide-head > div:first-child {
+        flex: 1 !important;
+        min-width: 0 !important;
+      }
+      .slide[data-page="6"] .exec-badge {
+        min-width: 205px !important;
+        padding: 8px 12px !important;
+        flex-shrink: 0 !important;
+      }
+      .slide[data-page="6"] .donut-wrap svg {
+        width: 132px !important;
+        height: 132px !important;
+      }
+      .pos-val { color: #15803d !important; }
+      .neg-val { color: #b91c1c !important; }
+      .slide::before {
+        height: 5px !important;
+        background: linear-gradient(90deg, #f97316, #eab308 42%, #2563eb) !important;
+      }
+      .slide-head {
+        padding-bottom: 10px !important;
+        border-bottom: 1.5px solid #cbd5e1 !important;
+        gap: 12px !important;
+      }
+      .grid-4 { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .grid-3 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .grid-2 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .grid-5-7 { display: grid !important; grid-template-columns: 5fr 7fr !important; gap: 12px !important; }
+      .grid-7-5 { display: grid !important; grid-template-columns: 7fr 5fr !important; gap: 12px !important; }
+
+      h2.slide-title { font-size: 1.65rem !important; color: #0f172a !important; }
+      .slide-sub { font-size: 0.9rem !important; color: #334155 !important; }
+      .slide strong { color: #0f172a !important; }
+
+      .pill { background: #ffedd5 !important; color: #9a3412 !important; border-color: #f97316 !important; margin-bottom: 4px !important; }
+      .pill.blue { background: #dbeafe !important; color: #1e40af !important; border-color: #3b82f6 !important; }
+      .pill.green { background: #dcfce7 !important; color: #166534 !important; border-color: #22c55e !important; }
+      .pill.gold { background: #fef9c3 !important; color: #854d0e !important; border-color: #eab308 !important; }
+
+      .exec-badge {
+        background: #fff7ed !important;
+        border: 1.5px solid #f97316 !important;
+        padding: 10px 14px !important;
+      }
+      .exec-badge .label { color: #b45309 !important; }
+      .exec-badge .name { color: #0f172a !important; }
+      .exec-badge .org { color: #c2410c !important; }
+      .exec-badge .loc { color: #475569 !important; }
+
+      .kpi {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 5px solid #f97316 !important;
+        padding: 10px 14px !important;
+      }
+      .kpi.blue { border-left-color: #2563eb !important; }
+      .kpi.teal { border-left-color: #0d9488 !important; }
+      .kpi.gold { border-left-color: #ca8a04 !important; }
+      .kpi .k-label { color: #475569 !important; }
+      .kpi .k-val { color: #0f172a !important; font-size: 1.65rem !important; }
+      .kpi .k-sub { color: #475569 !important; }
+
+      .panel {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 12px 14px !important;
+        gap: 8px !important;
+      }
+      .panel.accent-saffron { border-top: 3.5px solid #f97316 !important; }
+      .panel.accent-blue { border-top: 3.5px solid #2563eb !important; }
+      .panel.accent-teal { border-top: 3.5px solid #0d9488 !important; }
+      .panel.accent-gold { border-top: 3.5px solid #ca8a04 !important; }
+      .panel.highlight {
+        background: #fff7ed !important;
+        border: 1.5px solid #f97316 !important;
+      }
+      .panel-title { color: #b45309 !important; }
+      .panel-title.blue { color: #1d4ed8 !important; }
+      .panel-title.teal { color: #0f766e !important; }
+      .panel-title.green { color: #15803d !important; }
+      .panel [style*="background:#080a0f"] {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .panel [style*="color:#fff"] { color: #0f172a !important; }
+      .panel [style*="color:#93c5fd"] { color: #1d4ed8 !important; }
+      .panel [style*="color:var(--saffron)"] { color: #c2410c !important; }
+      .panel [style*="color:var(--emerald)"] { color: #15803d !important; }
+      .panel [style*="color:var(--gold)"] { color: #b45309 !important; }
+      .panel [style*="color:var(--text)"] { color: #0f172a !important; }
+      .panel [style*="color:var(--muted)"] { color: #334155 !important; }
+
+      .chip {
+        background: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #1e293b !important;
+      }
+      .legend-item {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      .num { color: #0f172a !important; }
+      ul.clean { color: #1e293b !important; gap: 6px !important; }
+      .table-wrap { border: 1px solid #cbd5e1 !important; overflow: visible !important; }
+      table { min-width: 0 !important; font-size: 0.82rem !important; }
+      thead th { background: #1e293b !important; color: #facc15 !important; padding: 7px 10px !important; }
+      tbody td { color: #0f172a !important; padding: 6px 10px !important; border-bottom: 1px solid #cbd5e1 !important; }
+      a.portal-link { color: #1d4ed8 !important; }
+      .foot-note { color: #475569 !important; border-top-color: #cbd5e1 !important; }
+
+      /* Crisp high-contrast SVG colors on white paper */
+      .svg-box { overflow: visible !important; }
+      #sswBarSvg g { opacity: 1 !important; }
+      svg circle[stroke="#1e2433"] { stroke: #e2e8f0 !important; }
+      svg line[stroke="#1e293b"] { stroke: #cbd5e1 !important; }
+      svg rect[fill="rgba(255,255,255,0.05)"] { fill: #f1f5f9 !important; }
+      svg text[fill="#ffffff"],
+      svg text[fill="#fff"],
+      svg text[fill="#e2e8f0"],
+      svg text[fill="#cbd5e1"] { fill: #0f172a !important; }
+      svg text[fill="#fdba74"] { fill: #c2410c !important; }
+      svg text[fill="#fde047"] { fill: #a16207 !important; }
+      svg text[fill="#93c5fd"] { fill: #1d4ed8 !important; }
+      svg text[fill="#5eead4"] { fill: #0f766e !important; }
+      svg text[fill="#86efac"] { fill: #15803d !important; }
+      svg text[fill="#ddd6fe"] { fill: #6d28d9 !important; }
+      /* Keep white text white ONLY inside dark blue bar labels */
+      svg text.on-blue { fill: #ffffff !important; }
+      svg text.on-light { fill: #000000 !important; }
+      .donut-svg { width: 165px !important; height: 165px !important; }
+
+      /* Optional Dark Color PDF mode (when user clicks PDF (Dark)) */
+      html.print-dark,
+      html.print-dark body {
+        background: #030305 !important;
+        color: #ffffff !important;
+      }
+      html.print-dark .slide,
+      html.print-dark .slide.hidden {
+        background: #0e1119 !important;
+        color: #ffffff !important;
+        border-color: #262c3a !important;
+      }
+      html.print-dark h2.slide-title,
+      html.print-dark .kpi .k-val,
+      html.print-dark .exec-badge .name,
+      html.print-dark .num,
+      html.print-dark .slide strong,
+      html.print-dark tbody td { color: #ffffff !important; }
+      html.print-dark .slide-sub,
+      html.print-dark .kpi .k-label,
+      html.print-dark .kpi .k-sub,
+      html.print-dark .foot-note,
+      html.print-dark .exec-badge .loc,
+      html.print-dark ul.clean { color: #e2e8f0 !important; }
+      html.print-dark .kpi,
+      html.print-dark .panel,
+      html.print-dark .legend-item { background: #141824 !important; border-color: #2c3548 !important; color: #e2e8f0 !important; }
+      html.print-dark .panel.highlight { background: #1f1712 !important; border-color: #f97316 !important; }
+      html.print-dark .exec-badge { background: #1c1510 !important; border-color: #f97316 !important; }
+      html.print-dark .exec-badge .org { color: #fb923c !important; }
+      html.print-dark .panel-title { color: #facc15 !important; }
+      html.print-dark .panel-title.blue { color: #93c5fd !important; }
+      html.print-dark .panel-title.teal { color: #5eead4 !important; }
+      html.print-dark .panel-title.green { color: #86efac !important; }
+      html.print-dark .panel [style*="background:#080a0f"] { background: #080a0f !important; border-color: #2c3548 !important; }
+      html.print-dark .panel [style*="color:#fff"],
+      html.print-dark .panel [style*="color:var(--text)"] { color: #ffffff !important; }
+      html.print-dark .panel [style*="color:var(--muted)"] { color: #cbd5e1 !important; }
+      html.print-dark .panel [style*="color:#93c5fd"] { color: #93c5fd !important; }
+      html.print-dark .panel [style*="color:var(--saffron)"] { color: #f97316 !important; }
+      html.print-dark .panel [style*="color:var(--emerald)"] { color: #4ade80 !important; }
+      html.print-dark .panel [style*="color:var(--gold)"] { color: #facc15 !important; }
+      html.print-dark .chip { background: #1e2433 !important; border-color: #3a4459 !important; color: #e2e8f0 !important; }
+      html.print-dark .pill { background: #3b1d0b !important; color: #fdba74 !important; border-color: #f97316 !important; }
+      html.print-dark .pill.blue { background: #172554 !important; color: #93c5fd !important; border-color: #3b82f6 !important; }
+      html.print-dark .pill.gold { background: #3b2d06 !important; color: #fde047 !important; border-color: #eab308 !important; }
+      html.print-dark a.portal-link { color: #93c5fd !important; }
+      html.print-dark svg circle[stroke="#1e2433"] { stroke: #1e2433 !important; }
+      html.print-dark svg line[stroke="#1e293b"] { stroke: #2c3548 !important; }
+      html.print-dark svg rect[fill="rgba(255,255,255,0.05)"] { fill: #1c2230 !important; }
+      html.print-dark svg text[fill="#ffffff"],
+      html.print-dark svg text[fill="#fff"] { fill: #ffffff !important; }
+      html.print-dark svg text[fill="#e2e8f0"] { fill: #e2e8f0 !important; }
+      html.print-dark svg text[fill="#cbd5e1"] { fill: #cbd5e1 !important; }
+      html.print-dark svg text[fill="#fdba74"] { fill: #fdba74 !important; }
+      html.print-dark svg text[fill="#fde047"] { fill: #fde047 !important; }
+      html.print-dark svg text[fill="#93c5fd"] { fill: #93c5fd !important; }
+      html.print-dark svg text[fill="#5eead4"] { fill: #5eead4 !important; }
+      html.print-dark svg text[fill="#86efac"] { fill: #86efac !important; }
+      html.print-dark svg text[fill="#ddd6fe"] { fill: #ddd6fe !important; }
+      html.print-dark .pos-val { color: #4ade80 !important; }
+      html.print-dark .neg-val { color: #f87171 !important; }
+    }
+    /* Dense executive tables for Slides 6, 7, 8 (20 rows side-by-side cleanly on 1 laptop/PDF page) */
+    .dense-panel { padding: 11px 13px !important; gap: 7px !important; }
+    .dense-tbl { width: 100%; border-collapse: collapse; font-size: 0.68rem; min-width: 0; }
+    .dense-tbl thead th { padding: 5px 6px; font-size: 0.60rem; letter-spacing: 0.04em; background: #141824; color: var(--gold); }
+    .dense-tbl thead th.r { text-align: right; }
+    .dense-tbl tbody td { padding: 3.5px 6px; border-bottom: 1px solid rgba(255,255,255,0.07); line-height: 1.22; white-space: nowrap; }
+    .dense-tbl tbody td:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 245px; }
+    .dense-tbl tbody td.c-rank { color: var(--muted); font-weight: 700; width: 22px; text-align: center; }
+    .dense-tbl tbody td.num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.66rem; }
+    .val-bar-cell { position: relative; min-width: 82px; }
+    .val-bar { position: absolute; right: 0; top: 2px; bottom: 2px; border-radius: 3px; z-index: 0; }
+    .val-txt { position: relative; z-index: 1; }
+    .hs-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; color: var(--gold); font-size: 0.65rem; background: rgba(250,204,21,0.12); padding: 1px 4px; border-radius: 4px; margin-right: 3px; }
+    .pill-mini { display: inline-block; font-size: 0.56rem; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: rgba(250,204,21,0.2); color: #fde047; }
+    tr.sku-row { cursor: pointer; }
+    tr.sku-row:hover { background: rgba(249,115,22,0.14) !important; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(4px); }
+    .modal-card { background: #0e1119; border: 1.5px solid var(--saffron); border-radius: 18px; padding: 22px 24px; max-width: 680px; width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
+    @media print {
+      .slide[data-page="6"], .slide[data-page="7"], .slide[data-page="8"] {
+        padding: 10px 14px !important;
+      }
+      .slide[data-page="6"] > * + *, .slide[data-page="7"] > * + *, .slide[data-page="8"] > * + * {
+        margin-top: 7px !important;
+      }
+      .slide[data-page="6"] .dense-panel, .slide[data-page="7"] .dense-panel, .slide[data-page="8"] .dense-panel {
+        padding: 7px 9px !important;
+        gap: 5px !important;
+      }
+      .dense-tbl { font-size: 8.6px !important; }
+      .dense-tbl thead th { font-size: 7.4px !important; padding: 3.5px 5px !important; background: #1e293b !important; color: #facc15 !important; }
+      .dense-tbl tbody td { padding: 2.6px 5px !important; border-bottom: 1px solid #e2e8f0 !important; color: #0f172a !important; line-height: 1.18 !important; }
+      .dense-tbl tbody td.num { font-size: 8.2px !important; }
+      .dense-tbl tbody td.c-rank { color: #475569 !important; }
+      .dense-tbl tbody td:nth-child(2) { max-width: 195px !important; }
+      .hs-code { color: #9a3412 !important; background: #ffedd5 !important; font-size: 7.8px !important; }
+      .pill-mini { background: #fef08a !important; color: #854d0e !important; }
+      html.print-dark .dense-tbl tbody td { color: #e2e8f0 !important; border-bottom-color: #262c3a !important; }
+      html.print-dark .dense-tbl tbody td.c-rank { color: #94a3b8 !important; }
+      html.print-dark .hs-code { color: #fde047 !important; background: rgba(250,204,21,0.16) !important; }
+      html.print-dark .pill-mini { background: rgba(250,204,21,0.25) !important; color: #fde047 !important; }
+      .modal-backdrop { display: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="progress-rail no-print"><div class="progress-bar" id="autoProgress"></div></div>
+
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-bar"></div>
+        <div>
+          <div class="brand-kicker">Rakshak Pratishthan • Satara District</div>
+          <div class="brand-title">Satara–Japan Talent &amp; Trade Corridor</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <nav class="nav-group" aria-label="Slides">
+          <button class="btn nav-btn" data-goto="1">1. Dashboard</button>
+          <button class="btn nav-btn" data-goto="2">2. Non-IT SSW</button>
+          <button class="btn nav-btn" data-goto="3">3. IT &amp; Portals</button>
+          <button class="btn nav-btn" data-goto="4">4. Training</button>
+          <button class="btn nav-btn" data-goto="5">5. Trade</button>
+          <button class="btn nav-btn" data-goto="6">6. 2-Digit</button>
+          <button class="btn nav-btn" data-goto="7">7. 8-Digit</button>
+          <button class="btn nav-btn" data-goto="8">8. Growth %</button>
+        </nav>
+        <div class="vsep"></div>
+        <button class="btn" id="fontDown" title="Smaller text">A−</button>
+        <button class="btn" id="fontUp" title="Larger text">A+</button>
+        <button class="btn" id="autoBtn" title="Video-style auto-advance">▶ Play</button>
+        <button class="btn" id="fullBtn" title="Fullscreen laptop presentation">⛶ Full</button>
+        <button class="btn" id="allBtn">All</button>
+        <button class="btn primary" id="pdfLightBtn" title="Export 8 crisp white-background color PDF pages (safe for printing)">PDF (Color)</button>
+        <button class="btn" id="pdfDarkBtn" title="Export 8 black-background color PDF pages (enable Background graphics in print dialog)">PDF (Dark)</button>
+      </div>
+    </header>
+
+    <div class="meta-row no-print">
+      <span id="counter"><strong>Slide 1 / 8</strong> — Executive Dashboard</span>
+      <span>Laptop 2m View (<strong id="fontReadout">18px</strong>) • Use <strong>← / →</strong> keys • Est. FX: <strong>¥1 ≈ ₹0.57 INR</strong></span>
+    </div>
+
+    <!-- ==================== SLIDE 1: EXECUTIVE DASHBOARD ==================== -->
+    <section class="slide" data-page="1">
+      <div class="slide-head">
+        <div>
+          <span class="pill">Slide 1 / 8 • Executive Dashboard</span>
+          <h2 class="slide-title">Satara–Japan Youth Jobs &amp; Trade Blueprint</h2>
+          <p class="slide-sub">
+            A corporate-ready model linking Satara's rural &amp; semi-urban youth to Japan's <strong>SSW semi-skilled</strong> &amp; <strong>IT shortages</strong> plus bilateral MSME physical trade — built on a 3–6 month Japanese bootcamp.
+          </p>
+        </div>
+        <div class="exec-badge">
+          <div class="label">Presented To</div>
+          <div class="name">Mr. Sushil Dada Mozar</div>
+          <div class="org">Founder &amp; State President</div>
+          <div class="loc">Rakshak Pratishthan • Wai / Satara • Dec 2026</div>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="k-label">SSW Type 1 Sectors</div>
+          <div class="k-val">16–19</div>
+          <div class="k-sub">Expanded semi-skilled fields</div>
+        </div>
+        <div class="kpi teal">
+          <div class="k-label">SSW Gross Monthly Pay</div>
+          <div class="k-val">¥175K–350K</div>
+          <div class="k-sub">≈ ₹1.0L–₹2.0L / mo (equal pay)</div>
+        </div>
+        <div class="kpi blue">
+          <div class="k-label">IT Talent Shortfall</div>
+          <div class="k-val">400K–790K</div>
+          <div class="k-sub">METI projected tech gap</div>
+        </div>
+        <div class="kpi gold">
+          <div class="k-label">Policy Milestone</div>
+          <div class="k-val">Apr 2027</div>
+          <div class="k-sub"><em>Ikusei Shuro</em> replaces TITP</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid-2">
+        <!-- Donut / Pie Chart: Pilot Batch #1 Mix -->
+        <div class="panel accent-saffron">
+          <div class="panel-title">
+            <span>Pilot Batch #1 Allocation (30 Satara Youth)</span>
+            <span class="chip">Illustrative Target</span>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 220 220" aria-label="Pilot Batch Donut Chart">
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#1e2433" stroke-width="32" />
+              <!-- Circumference = 2 * pi * 78 = 490.09 -->
+              <!-- IT & Eng: 33% = 161.73 -->
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#3b82f6" stroke-width="32"
+                stroke-dasharray="161.73 490.09" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
+              <!-- Caregiving & Hotels: 30% = 147.03 -->
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#f97316" stroke-width="32"
+                stroke-dasharray="147.03 490.09" stroke-dashoffset="-161.73" transform="rotate(-90 110 110)" />
+              <!-- Mfg, Constr, Auto: 20% = 98.02 -->
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#facc15" stroke-width="32"
+                stroke-dasharray="98.02 490.09" stroke-dashoffset="-308.76" transform="rotate(-90 110 110)" />
+              <!-- Agri & Food: 17% = 83.31 -->
+              <circle cx="110" cy="110" r="78" fill="none" stroke="#2dd4bf" stroke-width="32"
+                stroke-dasharray="83.31 490.09" stroke-dashoffset="-406.78" transform="rotate(-90 110 110)" />
+              <text x="110" y="104" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="900">30</text>
+              <text x="110" y="128" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="700">YOUTH / BATCH</text>
+            </svg>
+            <div class="legend" style="flex:1; min-width: 220px;">
+              <div class="legend-item">
+                <div class="legend-left"><span class="swatch" style="background:#3b82f6"></span><span>IT &amp; Engineering</span></div>
+                <span class="num">10 (33%)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-left"><span class="swatch" style="background:#f97316"></span><span>Caregiving &amp; Hotels</span></div>
+                <span class="num">9 (30%)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-left"><span class="swatch" style="background:#facc15"></span><span>Mfg / Constr / Auto</span></div>
+                <span class="num">6 (20%)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-left"><span class="swatch" style="background:#2dd4bf"></span><span>Agri &amp; Food Lines</span></div>
+                <span class="num">5 (17%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Chart: Earning Power Comparison (INR Lakhs / Month) -->
+        <div class="panel accent-blue">
+          <div class="panel-title blue">
+            <span>Monthly Gross Earning Uplift (Est. ₹ Lakh / mo)</span>
+            <span class="chip">¥1 ≈ ₹0.57</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 560 225" aria-label="Monthly Earnings Bar Chart">
+              <!-- Gridlines -->
+              <line x1="70" y1="185" x2="535" y2="185" stroke="#334155" stroke-width="1.5" />
+              <line x1="70" y1="140" x2="535" y2="140" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="70" y1="95" x2="535" y2="95" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="70" y1="50" x2="535" y2="50" stroke="#1e293b" stroke-dasharray="4 4" />
+              <!-- Y Labels (0 to 6 Lakh) -->
+              <text x="60" y="190" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">₹0</text>
+              <text x="60" y="145" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">₹2L</text>
+              <text x="60" y="100" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">₹4L</text>
+              <text x="60" y="55" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">₹6L</text>
+
+              <!-- Bar 1: Local Satara Entry ~0.2L -->
+              <rect x="98" y="179" width="76" height="6" rx="3" fill="#64748b" />
+              <text x="136" y="170" text-anchor="middle" fill="#cbd5e1" font-size="14" font-weight="800">₹0.2L</text>
+              <text x="136" y="208" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Local Entry</text>
+
+              <!-- Bar 2: SSW Avg ~1.35L -->
+              <rect x="210" y="154" width="76" height="31" rx="6" fill="#f97316" />
+              <text x="248" y="145" text-anchor="middle" fill="#fdba74" font-size="14" font-weight="800">₹1.35L</text>
+              <text x="248" y="208" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">SSW Avg</text>
+
+              <!-- Bar 3: SSW Construction Max ~2.28L -->
+              <rect x="322" y="133" width="76" height="52" rx="6" fill="#facc15" />
+              <text x="360" y="124" text-anchor="middle" fill="#fde047" font-size="14" font-weight="800">₹2.28L</text>
+              <text x="360" y="208" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">SSW High</text>
+
+              <!-- Bar 4: Japan IT English Median ~4.5L/mo (¥9.5M/yr) -->
+              <rect x="434" y="83" width="76" height="102" rx="6" fill="#3b82f6" />
+              <text x="472" y="73" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="800">₹4.5L</text>
+              <text x="472" y="208" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">IT Median</text>
+            </svg>
+          </div>
+          <div style="font-size:0.8rem; color:var(--muted);">*Japan figures are gross before ~15–25% tax/social insurance; SSW avg ≈ ¥235K/mo, IT median ≈ ¥9.5M/yr.</div>
+        </div>
+      </div>
+
+      <!-- Strategic Fit Callout -->
+      <div class="panel highlight">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+          <div>
+            <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold); margin-bottom:4px;">Why Rakshak Pratishthan Can Lead Satara</div>
+            <div style="font-size:0.95rem; color:var(--text);">
+              Existing taluka <strong>free computer centers</strong>, <em>rozgar melava</em> reach across Wai, Satara, Koregaon &amp; Karad, and non-partisan youth trust create ready infrastructure for CBT prep, ethical screening &amp; FPO micro-trade.
+            </div>
+          </div>
+          <button class="btn primary no-print" data-goto="2" style="padding:10px 18px; font-size:0.85rem;">View Non-IT Jobs →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: NON-IT SSW ==================== -->
+    <section class="slide hidden" data-page="2">
+      <div class="slide-head">
+        <div>
+          <span class="pill">Slide 2 / 8 • Non-IT &amp; Semi-Skilled Jobs</span>
+          <h2 class="slide-title">SSW Sectors — Monthly Pay Range (¥K Gross)</h2>
+          <p class="slide-sub">
+            Under Japan's <strong>Equal Pay Rule</strong>, foreign workers must earn equal to or more than Japanese staff. Typical net take-home after ~15–20% deductions: <strong>¥145K–¥280K/mo</strong>.
+          </p>
+        </div>
+        <div class="filter-row no-print" id="sectorFilters">
+          <button class="btn active" data-filter="all">All Sectors</button>
+          <button class="btn" data-filter="top">Top Hiring</button>
+          <button class="btn" data-filter="satara">Satara Fit</button>
+        </div>
+      </div>
+
+      <div class="grid-7-5">
+        <!-- Horizontal Range Bar Chart (SVG) -->
+        <div class="panel accent-saffron">
+          <div class="panel-title">
+            <span>Gross Monthly Salary Range by Sector (¥1,000 / mo)</span>
+            <span class="chip">Min → Max</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 688 355" id="sswBarSvg" aria-label="SSW Sector Salary Horizontal Bar Chart">
+              <!-- Axis Grid (0 to 420K => x=175 to x=605, scale=1.02px/K) -->
+              <line x1="175" y1="20" x2="175" y2="320" stroke="#334155" stroke-width="1.5" />
+              <line x1="277" y1="20" x2="277" y2="320" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="379" y1="20" x2="379" y2="320" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="481" y1="20" x2="481" y2="320" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="583" y1="20" x2="583" y2="320" stroke="#1e293b" stroke-dasharray="4 4" />
+              <text x="175" y="340" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">¥0</text>
+              <text x="277" y="340" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">¥100K</text>
+              <text x="379" y="340" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">¥200K</text>
+              <text x="481" y="340" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">¥300K</text>
+              <text x="583" y="340" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">¥400K</text>
+
+              <!-- Rows rendered neatly -->
+              <g data-tags="top satara">
+                <text x="165" y="45" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Construction</text>
+                <rect x="175" y="29" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="379" y="29" width="204" height="22" rx="6" fill="#facc15" />
+                <text x="590" y="45" fill="#fde047" font-size="13" font-weight="800">¥200–400K</text>
+              </g>
+              <g data-tags="all">
+                <text x="165" y="83" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Transport / Rail</text>
+                <rect x="175" y="67" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="379" y="67" width="122" height="22" rx="6" fill="#3b82f6" />
+                <text x="508" y="83" fill="#93c5fd" font-size="13" font-weight="800">¥200–320K</text>
+              </g>
+              <g data-tags="satara">
+                <text x="165" y="121" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Auto Maint.</text>
+                <rect x="175" y="105" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="369" y="105" width="82" height="22" rx="6" fill="#a78bfa" />
+                <text x="458" y="121" fill="#ddd6fe" font-size="13" font-weight="800">¥190–270K</text>
+              </g>
+              <g data-tags="top satara">
+                <text x="165" y="159" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Industrial Mfg</text>
+                <rect x="175" y="143" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="364" y="143" width="87" height="22" rx="6" fill="#f97316" />
+                <text x="458" y="159" fill="#fdba74" font-size="13" font-weight="800">¥185–270K</text>
+              </g>
+              <g data-tags="top satara">
+                <text x="165" y="197" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Caregiving (Kaigo)</text>
+                <rect x="175" y="181" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="348" y="181" width="92" height="22" rx="6" fill="#f97316" />
+                <text x="447" y="197" fill="#fdba74" font-size="13" font-weight="800">¥170–260K</text>
+              </g>
+              <g data-tags="top satara">
+                <text x="165" y="235" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Hotels / Ryokan</text>
+                <rect x="175" y="219" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="359" y="219" width="71" height="22" rx="6" fill="#2dd4bf" />
+                <text x="437" y="235" fill="#5eead4" font-size="13" font-weight="800">¥180–250K</text>
+              </g>
+              <g data-tags="top">
+                <text x="165" y="273" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Food &amp; Bev Mfg</text>
+                <rect x="175" y="257" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="353" y="257" width="67" height="22" rx="6" fill="#4ade80" />
+                <text x="427" y="273" fill="#86efac" font-size="13" font-weight="800">¥175–240K</text>
+              </g>
+              <g data-tags="top satara">
+                <text x="165" y="311" text-anchor="end" fill="#ffffff" font-size="15" font-weight="800">Agriculture</text>
+                <rect x="175" y="295" width="408" height="22" rx="6" fill="rgba(255,255,255,0.05)" />
+                <rect x="353" y="295" width="57" height="22" rx="6" fill="#2dd4bf" />
+                <text x="417" y="311" fill="#5eead4" font-size="13" font-weight="800">¥175–230K</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right column: 2027 Reform + SSW1 vs SSW2 -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="panel accent-gold" style="background:rgba(250,204,21,0.08);">
+            <div class="panel-title">
+              <span>Policy Shift: April 1, 2027</span>
+              <span class="pill gold" style="margin:0;">Replaces TITP</span>
+            </div>
+            <div style="font-size:1.25rem; font-weight:900;">New <em>Ikusei Shuro</em> Program</div>
+            <ul class="clean">
+              <li><strong>3-year stepping stone</strong> into SSW Type 1 (+1 yr retake buffer).</li>
+              <li><strong>Job mobility unlocked:</strong> Change employer in same field after 1–2 yrs + A2.1 test.</li>
+              <li><strong>Language ladder:</strong> <strong>N5 / A1</strong> entry → <strong>N4 / A2.2</strong> exit (17 sectors).</li>
+            </ul>
+          </div>
+
+          <div class="panel accent-blue">
+            <div class="panel-title blue">SSW Type 1 vs. Type 2</div>
+            <div class="grid-2" style="gap:14px;">
+              <div>
+                <div style="font-weight:800; font-size:1rem; color:var(--saffron);">SSW Type 1</div>
+                <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Max 5 yrs stay. Age 18+. JFT-Basic or N4 + trade test. No family visa.</div>
+              </div>
+              <div style="border-left:1px solid var(--border); padding-left:14px;">
+                <div style="font-weight:800; font-size:1rem; color:var(--emerald);">SSW Type 2</div>
+                <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">Supervisory level. <strong>Indefinite renewals</strong>, bring family &amp; path to PR.</div>
+              </div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); border-top:1px solid var(--border); padding-top:8px;">
+              <strong>Note:</strong> Restaurant/Food Service overseas tests face periodic pauses — verify live status before batch enrollment.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <span class="chip">Also Open:</span>
+        <span class="chip">Building Cleaning</span>
+        <span class="chip">Shipbuilding</span>
+        <span class="chip">Fishery</span>
+        <span class="chip">Forestry</span>
+        <span class="chip">Aviation Ground Ops</span>
+        <span class="chip">Logistics / Warehousing</span>
+        <span class="chip">Recycling / Linen</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: IT & PORTALS ==================== -->
+    <section class="slide hidden" data-page="3">
+      <div class="slide-head">
+        <div>
+          <span class="pill blue">Slide 3 / 8 • IT Careers &amp; Portal Playbook</span>
+          <h2 class="slide-title">IT &amp; Engineering Salaries + Live Job Portals</h2>
+          <p class="slide-sub">
+            White-collar visas (<strong>Engineer / Humanities</strong> &amp; <strong>HSP</strong>) grant family visas from day one, recognize India's <strong>DOEACC/NIELIT (A/B/C)</strong>, and fast-track PR in 1–3 years.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-7-5">
+        <!-- Vertical Bar Chart: IT Annual Salary (¥M) -->
+        <div class="panel accent-blue">
+          <div class="panel-title blue">
+            <span>Annual IT Compensation Bands (¥ Million / yr)</span>
+            <span class="chip">Gross • High Demand</span>
+          </div>
+          <div class="svg-box">
+            <svg viewBox="0 0 600 245" aria-label="Annual IT Salary Column Chart">
+              <!-- Y axis max 16M: y=200 (0) to y=40 (16M) => 10px per M -->
+              <line x1="65" y1="200" x2="575" y2="200" stroke="#334155" stroke-width="1.5" />
+              <line x1="65" y1="160" x2="575" y2="160" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="65" y1="120" x2="575" y2="120" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="65" y1="80" x2="575" y2="80" stroke="#1e293b" stroke-dasharray="4 4" />
+              <line x1="65" y1="40" x2="575" y2="40" stroke="#1e293b" stroke-dasharray="4 4" />
+              <text x="55" y="205" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">¥0</text>
+              <text x="55" y="165" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">¥4M</text>
+              <text x="55" y="125" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">¥8M</text>
+              <text x="55" y="85" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">¥12M</text>
+              <text x="55" y="45" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">¥16M</text>
+
+              <!-- Junior: avg 4.25M (3.5-5M) -->
+              <rect x="92" y="150" width="84" height="50" rx="8" fill="#2dd4bf" />
+              <text x="134" y="140" text-anchor="middle" fill="#5eead4" font-size="14" font-weight="900">¥3.5–5M</text>
+              <text x="134" y="180" text-anchor="middle" fill="#000" font-size="12" font-weight="800">₹20–28L</text>
+              <text x="134" y="224" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Junior (0–2y)</text>
+
+              <!-- Mid: 5-8M -->
+              <rect x="216" y="120" width="84" height="80" rx="8" fill="#3b82f6" />
+              <text x="258" y="110" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="900">¥5–8M</text>
+              <text class="on-blue" x="258" y="166" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">₹28–45L</text>
+              <text x="258" y="224" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Mid (3–7y)</text>
+
+              <!-- Global English Median: 9.5M -->
+              <rect x="340" y="105" width="84" height="95" rx="8" fill="#f97316" />
+              <text x="382" y="95" text-anchor="middle" fill="#fdba74" font-size="14" font-weight="900">~¥9.5M</text>
+              <text x="382" y="158" text-anchor="middle" fill="#000" font-size="12" font-weight="800">~₹54L</text>
+              <text x="382" y="224" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Eng Median</text>
+
+              <!-- Senior / MNC: up to 15M+ -->
+              <rect x="464" y="50" width="84" height="150" rx="8" fill="#facc15" />
+              <text x="506" y="40" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">¥8–15M+</text>
+              <text x="506" y="132" text-anchor="middle" fill="#000" font-size="12" font-weight="800">₹45–85L+</text>
+              <text x="506" y="224" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Senior (6y+)</text>
+            </svg>
+          </div>
+          <div class="tag-row">
+            <span class="chip">Java</span><span class="chip">Python</span><span class="chip">React / TS</span><span class="chip">AWS / K8s</span><span class="chip">AI / Data</span><span class="chip">SAP / SFDC</span>
+          </div>
+        </div>
+
+        <!-- Pie / Donut: Target Portals by Japanese Level -->
+        <div class="panel accent-saffron">
+          <div class="panel-title"><span>7 Target Portals by Language Fit</span></div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 220 220" style="width:170px; height:170px;" aria-label="Portal Language Split Pie Chart">
+              <circle cx="110" cy="110" r="72" fill="none" stroke="#1e2433" stroke-width="34" />
+              <!-- C = 2*pi*72 = 452.39 -->
+              <!-- Bilingual / N3-N1: 3/7 = 43% = 193.9 -->
+              <circle cx="110" cy="110" r="72" fill="none" stroke="#f97316" stroke-width="34"
+                stroke-dasharray="193.9 452.39" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
+              <!-- Zero JP / Eng IT: 2/7 = 28.5% = 129.2 -->
+              <circle cx="110" cy="110" r="72" fill="none" stroke="#3b82f6" stroke-width="34"
+                stroke-dasharray="129.2 452.39" stroke-dashoffset="-193.9" transform="rotate(-90 110 110)" />
+              <!-- Basic / N4 SSW: 2/7 = 28.5% = 129.2 -->
+              <circle cx="110" cy="110" r="72" fill="none" stroke="#2dd4bf" stroke-width="34"
+                stroke-dasharray="129.2 452.39" stroke-dashoffset="-323.1" transform="rotate(-90 110 110)" />
+              <text x="110" y="106" text-anchor="middle" fill="#fff" font-size="32" font-weight="900">7</text>
+              <text x="110" y="128" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">PORTALS</text>
+            </svg>
+            <div class="legend" style="flex:1; min-width:190px;">
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#f97316"></span><span>Mixed / N3–N1</span></div><span class="num">3</span></div>
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#3b82f6"></span><span>Zero Japanese (IT)</span></div><span class="num">2</span></div>
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#2dd4bf"></span><span>Basic / N4 (SSW)</span></div><span class="num">2</span></div>
+            </div>
+          </div>
+          <div style="font-size:0.84rem; color:var(--muted);">Zero-JP examples: <strong style="color:#fff;">Mercari, Rakuten, PayPay, Woven by Toyota</strong>.</div>
+        </div>
+      </div>
+
+      <!-- Compact Portal Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job Portal</th>
+              <th>Primary Roles</th>
+              <th>Japanese Level</th>
+              <th>Action Tip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a class="portal-link" href="https://www.careercross.com" target="_blank" rel="noopener">CareerCross</a></td>
+              <td>IT, ERP, Mfg Engineering</td>
+              <td>N3–N1 / Eng</td>
+              <td>Filter English = Business + Daily Conv.</td>
+            </tr>
+            <tr>
+              <td><a class="portal-link" href="https://jobsinjapan.com" target="_blank" rel="noopener">Jobs in Japan</a></td>
+              <td>IT, Hotel, Factory, Care</td>
+              <td>None – N2</td>
+              <td>Upload pre-recorded <strong>video interview</strong></td>
+            </tr>
+            <tr>
+              <td><a class="portal-link" href="https://work.yolo-japan.com" target="_blank" rel="noopener">YOLO JAPAN</a></td>
+              <td>Factory, Hotel, Care (SSW)</td>
+              <td>Basic – N4</td>
+              <td>Search <strong>"Tokutei Ginou"</strong> + dorm housing</td>
+            </tr>
+            <tr>
+              <td><a class="portal-link" href="https://jobs.gaijinpot.com" target="_blank" rel="noopener">GaijinPot Jobs</a></td>
+              <td>Hospitality, Warehouse, IT</td>
+              <td>Basic – N2</td>
+              <td>Verify overseas visa sponsorship tag</td>
+            </tr>
+            <tr>
+              <td><a class="portal-link" href="https://www.workjapan.jp" target="_blank" rel="noopener">Work Japan</a></td>
+              <td>SSW Care &amp; Hotels</td>
+              <td>N4 / JFT-Basic</td>
+              <td>Dedicated onboarding &amp; housing support</td>
+            </tr>
+            <tr>
+              <td><a class="portal-link" href="https://japan-dev.com" target="_blank" rel="noopener">Japan Dev</a> / <a class="portal-link" href="https://www.tokyodev.com" target="_blank" rel="noopener">TokyoDev</a></td>
+              <td>Software Eng, AI, Data</td>
+              <td>Zero Japanese</td>
+              <td>Curated direct overseas hiring + visas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: TRAINING MODEL ==================== -->
+    <section class="slide hidden" data-page="4">
+      <div class="slide-head">
+        <div>
+          <span class="pill">Slide 4 / 8 • Satara 3–6 Month Training Model</span>
+          <h2 class="slide-title">Intensive Japanese Bootcamp — Cumulative Hours Curve</h2>
+          <p class="slide-sub">
+            <strong>Realism Check:</strong> N5 (~180 hrs, 2–3 mos) works for 2027 <em>Ikusei Shuro</em> entry — <strong>not</strong> standalone SSW. Reaching <strong>N4 / JFT-Basic (~380–500 hrs)</strong> takes <strong>4–6 months full-time</strong> (5–6 hrs/day, Mon–Fri).
+          </p>
+        </div>
+      </div>
+
+      <!-- Cumulative Study Hours Bar + Threshold Chart -->
+      <div class="panel accent-saffron">
+        <div class="panel-title">
+          <span>6-Month Intensive Study Roadmap (Cumulative Hours)</span>
+          <span class="chip">Mon–Fri • 5–6 hrs/day</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 960 265" aria-label="6 Month Study Hours Chart">
+            <!-- Base y=215, max 600h => y=35 (0.3px/h) -->
+            <line x1="75" y1="215" x2="930" y2="215" stroke="#334155" stroke-width="1.5" />
+            <!-- Threshold N5 = 180h => y = 215 - 54 = 161 -->
+            <line x1="75" y1="161" x2="930" y2="161" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="7 5" />
+            <text x="82" y="153" text-anchor="start" fill="#5eead4" font-size="12.5" font-weight="800">N5 / A1 ENTRY (180h)</text>
+            <!-- Threshold N4/JFT = 380h => y = 215 - 114 = 101 -->
+            <line x1="75" y1="101" x2="930" y2="101" stroke="#facc15" stroke-width="2" stroke-dasharray="7 5" />
+            <text x="82" y="93" text-anchor="start" fill="#fde047" font-size="12.5" font-weight="800">N4 / JFT-BASIC SSW BAR (380 hrs)</text>
+
+            <!-- Y Labels -->
+            <text x="64" y="220" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">0h</text>
+            <text x="64" y="166" text-anchor="end" fill="#5eead4" font-size="13" font-weight="700">180h</text>
+            <text x="64" y="106" text-anchor="end" fill="#fde047" font-size="13" font-weight="700">380h</text>
+            <text x="64" y="45" text-anchor="end" fill="#cbd5e1" font-size="13" font-weight="700">580h</text>
+
+            <!-- M1: 95h -> h=28.5 -->
+            <rect x="108" y="186" width="90" height="29" rx="7" fill="#64748b" />
+            <text x="153" y="177" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="900">95h</text>
+            <text x="153" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 1</text>
+            <text x="153" y="256" text-anchor="middle" fill="#cbd5e1" font-size="12">Kana + Basics</text>
+
+            <!-- M2: 190h -> h=57 -->
+            <rect x="242" y="158" width="90" height="57" rx="7" fill="#2dd4bf" />
+            <text x="287" y="149" text-anchor="middle" fill="#5eead4" font-size="15" font-weight="900">190h</text>
+            <text x="287" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 2</text>
+            <text x="287" y="256" text-anchor="middle" fill="#5eead4" font-size="12" font-weight="700">✓ JLPT N5</text>
+
+            <!-- M3: 290h -> h=87 -->
+            <rect x="376" y="128" width="90" height="87" rx="7" fill="#3b82f6" />
+            <text x="421" y="119" text-anchor="middle" fill="#93c5fd" font-size="15" font-weight="900">290h</text>
+            <text x="421" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 3</text>
+            <text x="421" y="256" text-anchor="middle" fill="#cbd5e1" font-size="12">N4 Grammar</text>
+
+            <!-- M4: 390h -> h=117 -->
+            <rect x="510" y="98" width="90" height="117" rx="7" fill="#f97316" />
+            <text x="555" y="89" text-anchor="middle" fill="#fdba74" font-size="15" font-weight="900">390h</text>
+            <text x="555" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 4</text>
+            <text x="555" y="256" text-anchor="middle" fill="#fde047" font-size="12" font-weight="700">✓ N4 / JFT</text>
+
+            <!-- M5: 470h -> h=141 -->
+            <rect x="644" y="74" width="90" height="141" rx="7" fill="#facc15" />
+            <text x="689" y="65" text-anchor="middle" fill="#fde047" font-size="15" font-weight="900">470h</text>
+            <text x="689" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 5</text>
+            <text x="689" y="256" text-anchor="middle" fill="#cbd5e1" font-size="12">Trade Skills</text>
+
+            <!-- M6: 540h -> h=162 -->
+            <rect x="778" y="53" width="90" height="162" rx="7" fill="#4ade80" />
+            <text x="823" y="44" text-anchor="middle" fill="#86efac" font-size="15" font-weight="900">540h</text>
+            <text x="823" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">Month 6</text>
+            <text x="823" y="256" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700">✓ Placement</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom 2 Panels -->
+      <div class="grid-2">
+        <div class="panel accent-blue">
+          <div class="panel-title blue">Exam Logistics for Satara Candidates</div>
+          <div class="grid-2" style="gap:14px;">
+            <div style="background:#080a0f; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div style="font-weight:900; font-size:1.1rem; color:#93c5fd;">JLPT N4 (Paper)</div>
+              <ul class="clean blue" style="margin-top:8px;">
+                <li><strong>When:</strong> July &amp; Dec (2×/yr)</li>
+                <li><strong>Nearest:</strong> <strong>Pune &amp; Mumbai</strong></li>
+                <li>Best long-term / IT credential</li>
+              </ul>
+            </div>
+            <div style="background:#080a0f; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div style="font-weight:900; font-size:1.1rem; color:var(--saffron);">JFT-Basic (CBT)</div>
+              <ul class="clean" style="margin-top:8px;">
+                <li><strong>When:</strong> Year-round slots</li>
+                <li><strong>Cities:</strong> Bengaluru, Gurugram, Guwahati</li>
+                <li>Fastest SSW deployment route</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel accent-teal">
+          <div class="panel-title green">Anti-Fraud &amp; Governance Safeguards</div>
+          <ul class="clean green">
+            <li><strong>MEA-Registered Partners Only</strong> (India–Japan MoC &amp; NSDC aligned).</li>
+            <li><strong>Separate Tuition vs. Placement Fees</strong> — zero hidden broker debt.</li>
+            <li><strong>Use Existing Assets:</strong> CBT mocks inside Wai / Satara PC centers.</li>
+            <li><strong>Day-1 Filter:</strong> Age 18–30, 12th/ITI/Diploma/B.E. + passport ready.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: TRADE & 90-DAY PLAN ==================== -->
+    <section class="slide hidden" data-page="5">
+      <div class="slide-head">
+        <div>
+          <span class="pill gold">Slide 5 / 8 • Micro-Trade &amp; 90-Day Action Plan</span>
+          <h2 class="slide-title">Satara–Japan Physical Goods Trade &amp; Pilot Launch</h2>
+          <p class="slide-sub">
+            Leverage <strong>India–Japan CEPA</strong> preferential/zero customs duty (Certificate of Origin) so local FPOs, artisans &amp; MIDC units build cross-border businesses without relocating.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-5-7">
+        <!-- Pie / Donut: Satara Micro-Trade Strategic Mix -->
+        <div class="panel accent-gold">
+          <div class="panel-title">
+            <span>Satara Export Portfolio Focus</span>
+            <span class="chip">Illustrative</span>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 220 220" style="width:190px; height:190px;" aria-label="Satara Export Mix Donut Chart">
+              <circle cx="110" cy="110" r="74" fill="none" stroke="#1e2433" stroke-width="34" />
+              <!-- C = 464.96 -->
+              <!-- Organic Turmeric & Spices: 35% = 162.74 -->
+              <circle cx="110" cy="110" r="74" fill="none" stroke="#facc15" stroke-width="34"
+                stroke-dasharray="162.74 464.96" stroke-dashoffset="0" transform="rotate(-90 110 110)" />
+              <!-- Ginger & Horticulture: 25% = 116.24 -->
+              <circle cx="110" cy="110" r="74" fill="none" stroke="#f97316" stroke-width="34"
+                stroke-dasharray="116.24 464.96" stroke-dashoffset="-162.74" transform="rotate(-90 110 110)" />
+              <!-- MIDC Auto Parts: 25% = 116.24 -->
+              <circle cx="110" cy="110" r="74" fill="none" stroke="#3b82f6" stroke-width="34"
+                stroke-dasharray="116.24 464.96" stroke-dashoffset="-278.98" transform="rotate(-90 110 110)" />
+              <!-- Crafts & Textiles: 15% = 69.74 -->
+              <circle cx="110" cy="110" r="74" fill="none" stroke="#2dd4bf" stroke-width="34"
+                stroke-dasharray="69.74 464.96" stroke-dashoffset="-395.22" transform="rotate(-90 110 110)" />
+              <text x="110" y="106" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">CEPA</text>
+              <text x="110" y="128" text-anchor="middle" fill="#fde047" font-size="13" font-weight="700">DUTY EDGE</text>
+            </svg>
+            <div class="legend" style="flex:1; min-width:190px;">
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#facc15"></span><span>Turmeric &amp; Spices</span></div><span class="num">35%</span></div>
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#f97316"></span><span>Ginger &amp; Fruit</span></div><span class="num">25%</span></div>
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#3b82f6"></span><span>MIDC Auto Parts</span></div><span class="num">25%</span></div>
+              <div class="legend-item"><div class="legend-left"><span class="swatch" style="background:#2dd4bf"></span><span>Crafts &amp; Textiles</span></div><span class="num">15%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Way Trade Matrix -->
+        <div class="grid-2" style="gap:16px;">
+          <div class="panel accent-saffron">
+            <div class="panel-title">Satara → Japan (Export)</div>
+            <ul class="clean">
+              <li><strong>Organic Turmeric (<em>Ukon</em>):</strong> JAS-organic powder &amp; curcumin extracts.</li>
+              <li><strong>Ginger &amp; Produce:</strong> Pickling ginger (<em>gari</em>), strawberries, pomegranates.</li>
+              <li><strong>Eco Crafts:</strong> Natural cotton/jute, handmade paper (<em>Mingei</em> style).</li>
+              <li><strong>MIDC / Shirwal Parts:</strong> 5S, Kaizen &amp; ZED certified auto components.</li>
+            </ul>
+          </div>
+          <div class="panel accent-teal">
+            <div class="panel-title teal">Japan → Satara (Import)</div>
+            <ul class="clean teal">
+              <li><strong>Mini Sorting &amp; Milling:</strong> Precision graders for FPO spice &amp; millet units.</li>
+              <li><strong>Smart Agri Tools:</strong> Battery pruning shears &amp; drip sensors.</li>
+              <li><strong>Vacuum Packaging:</strong> Micro dehydration &amp; shelf-life gear.</li>
+              <li><strong>Support Bodies:</strong> <strong>JETRO</strong>, <strong>APEDA</strong> &amp; <strong>EPCH</strong> (strict MRL limits).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 90-Day Pilot Gantt Bar -->
+      <div class="panel highlight">
+        <div class="panel-title">
+          <span>First 90-Day Execution Timeline — Rakshak Pratishthan × Satara</span>
+          <span class="pill gold" style="margin:0;">Target: 25–30 Youth • Batch #1</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 960 112" aria-label="90-Day Pilot Gantt Timeline">
+            <text x="160" y="20" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="800">DAYS 1–30</text>
+            <text x="480" y="20" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="800">DAYS 31–60</text>
+            <text x="800" y="20" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="800">DAYS 61–90</text>
+            <line x1="320" y1="26" x2="320" y2="108" stroke="#334155" stroke-dasharray="4 4" />
+            <line x1="640" y1="26" x2="640" y2="108" stroke="#334155" stroke-dasharray="4 4" />
+
+            <!-- Track 1 -->
+            <rect x="8" y="34" width="302" height="30" rx="8" fill="#f97316" />
+            <text x="159" y="54" text-anchor="middle" fill="#000" font-size="13" font-weight="900">MoU + Trainer + Enroll 30 Youth</text>
+
+            <!-- Track 2 -->
+            <rect x="275" y="72" width="356" height="30" rx="8" fill="#3b82f6" />
+            <text class="on-blue" x="453" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">Daily Japanese Bootcamp + FPO Audit</text>
+
+            <!-- Track 3 -->
+            <rect x="648" y="34" width="302" height="30" rx="8" fill="#4ade80" />
+            <text x="799" y="54" text-anchor="middle" fill="#000" font-size="13" font-weight="900">N5 Check + Portals + JETRO Brief</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="foot-note">
+        <span>Sources: Japan ISA / MHLW / METI, TokyoDev, Japan Dev, CareerCross, Jobs in Japan, YOLO JAPAN, India–Japan CEPA / JETRO / APEDA (Dec 2026).</span>
+        <span>Approx. FX: ¥1 ≈ ₹0.57 INR • Confirm live MoC &amp; test updates before enrolling.</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 2-DIGIT TOP 20 VOLUME ==================== -->
+    <section class="slide hidden" data-page="6">
+      <div class="slide-head" style="padding-bottom:10px;">
+        <div>
+          <span class="pill blue">Slide 6 / 8 • 2-Digit Trade Volume (FY 2024–25 vs 2025–26)</span>
+          <h2 class="slide-title" style="font-size:1.65rem;">Top 20 Imports &amp; Exports by Volume — 2-Digit HS (₹ Crore)</h2>
+          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
+            Indian perspective: <strong>Import = Japan → India</strong> (<strong>₹1,89,338 Cr</strong>, +18.39%) &nbsp;|&nbsp; <strong>Export = India → Japan</strong> (<strong>₹53,438 Cr</strong>, +1.00%) &nbsp;|&nbsp; Bilateral Total: <strong>₹2,42,776 Cr</strong> (+14.07%) &nbsp;|&nbsp; Ratio: <strong>3.54× Import:Export</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:14px;">
+        <div class="panel accent-saffron dense-panel">
+          <div class="panel-title">
+            <span>Top 20 Imports (Japan → India)</span>
+            <span class="chip">₹1,79,983 Cr • 95.1% Share</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>HS · Commodity Chapter</th><th class="r">2024–25</th><th class="r">2025–26 (₹ Cr)</th><th class="r">YoY %</th></tr>
+              </thead>
+              <tbody>
+      <tr>
+        <td class="c-rank">1</td>
+        <td><strong>HS 84</strong> · Machinery &amp; Appl.</td>
+        <td class="num">28,056.69</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">34,376.82</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+22.5%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">2</td>
+        <td><strong>HS 85</strong> · Electrical Mach.</td>
+        <td class="num">17,021.99</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:68%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">23,211.76</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+36.4%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">3</td>
+        <td><strong>HS 74</strong> · Copper &amp; Articles</td>
+        <td class="num">15,258.74</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:61%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">20,910.58</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+37.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">4</td>
+        <td><strong>HS 28</strong> · Inorganic Chem.</td>
+        <td class="num">21,471.12</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:56%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">19,332.55</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-10.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">5</td>
+        <td><strong>HS 72</strong> · Iron &amp; Steel</td>
+        <td class="num">16,460.15</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:42%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">14,481.66</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-12.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">6</td>
+        <td><strong>HS 87</strong> · Vehicles &amp; Parts</td>
+        <td class="num">8,757.19</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:41%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">14,185.56</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+62.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">7</td>
+        <td><strong>HS 39</strong> · Plastics &amp; Art.</td>
+        <td class="num">9,707.12</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:31%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">10,597.76</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+9.2%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">8</td>
+        <td><strong>HS 90</strong> · Optical / Med / Prec.</td>
+        <td class="num">8,270.85</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:31%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">10,591.50</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+28.1%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">9</td>
+        <td><strong>HS 29</strong> · Organic Chemicals</td>
+        <td class="num">8,959.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:24%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">8,314.49</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-7.2%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">10</td>
+        <td><strong>HS 73</strong> · Iron/Steel Articles</td>
+        <td class="num">3,031.00</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:11%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">3,817.62</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+26.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">11</td>
+        <td><strong>HS 38</strong> · Misc. Chemical Prod.</td>
+        <td class="num">3,099.05</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:10%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">3,458.42</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+11.6%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">12</td>
+        <td><strong>HS 40</strong> · Rubber &amp; Articles</td>
+        <td class="num">2,638.36</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:9%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">3,071.74</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+16.4%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">13</td>
+        <td><strong>HS 71</strong> · Precious Metals</td>
+        <td class="num">887.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:9%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,953.64</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+232.7%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">14</td>
+        <td><strong>HS 89</strong> · Ships &amp; Boats</td>
+        <td class="num">944.59</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:6%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,223.87</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+135.4%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">15</td>
+        <td><strong>HS 27</strong> · Mineral Fuels/Oils</td>
+        <td class="num">1,452.66</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:6%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,158.89</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+48.6%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">16</td>
+        <td><strong>HS 82</strong> · Base Metal Tools</td>
+        <td class="num">1,218.41</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:4%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,430.73</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+17.4%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">17</td>
+        <td><strong>HS 75</strong> · Nickel &amp; Articles</td>
+        <td class="num">1,496.40</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:4%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,335.92</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-10.7%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">18</td>
+        <td><strong>HS 48</strong> · Paper &amp; Paperboard</td>
+        <td class="num">1,348.19</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:4%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,288.18</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-4.5%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">19</td>
+        <td><strong>HS 32</strong> · Dyes, Pigments/Inks</td>
+        <td class="num">920.72</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:3%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,128.77</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+22.6%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">20</td>
+        <td><strong>HS 34</strong> · Soaps, Waxes/Lubes</td>
+        <td class="num">1,015.17</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:3%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,112.83</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+9.6%</span></td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel accent-blue dense-panel">
+          <div class="panel-title blue">
+            <span>Top 20 Exports (India → Japan)</span>
+            <span class="chip">₹46,316 Cr • 86.7% Share</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>HS · Commodity Chapter</th><th class="r">2024–25</th><th class="r">2025–26 (₹ Cr)</th><th class="r">YoY %</th></tr>
+              </thead>
+              <tbody>
+      <tr>
+        <td class="c-rank">1</td>
+        <td><strong>HS 87</strong> · Vehicles &amp; Parts</td>
+        <td class="num">8,648.72</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">9,088.92</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+5.1%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">2</td>
+        <td><strong>HS 29</strong> · Organic Chemicals</td>
+        <td class="num">5,100.10</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:64%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">5,793.07</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+13.6%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">3</td>
+        <td><strong>HS 84</strong> · Machinery &amp; Appl.</td>
+        <td class="num">4,589.81</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:62%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">5,601.51</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+22.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">4</td>
+        <td><strong>HS 85</strong> · Electrical Mach.</td>
+        <td class="num">6,285.05</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:42%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">3,788.45</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-39.7%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">5</td>
+        <td><strong>HS 03</strong> · Fish &amp; Seafood</td>
+        <td class="num">3,177.30</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:40%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">3,636.72</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+14.5%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">6</td>
+        <td><strong>HS 76</strong> · Aluminium &amp; Art.</td>
+        <td class="num">2,903.34</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:38%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">3,439.87</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+18.5%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">7</td>
+        <td><strong>HS 71</strong> · Precious Stones</td>
+        <td class="num">2,035.89</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:23%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">2,067.26</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+1.5%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">8</td>
+        <td><strong>HS 72</strong> · Iron &amp; Steel</td>
+        <td class="num">1,747.30</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:22%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,978.17</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+13.2%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">9</td>
+        <td><strong>HS 62</strong> · Apparel (Woven)</td>
+        <td class="num">1,334.24</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:18%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,597.85</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+19.8%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">10</td>
+        <td><strong>HS 38</strong> · Misc. Chemical Prod.</td>
+        <td class="num">3,953.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:15%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,383.06</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-65.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">11</td>
+        <td><strong>HS 27</strong> · Mineral Fuels/Oils</td>
+        <td class="num">1,030.96</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:15%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,378.15</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+33.7%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">12</td>
+        <td><strong>HS 28</strong> · Inorganic Chem.</td>
+        <td class="num">950.22</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:13%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,162.01</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+22.3%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">13</td>
+        <td><strong>HS 30</strong> · Pharma Products</td>
+        <td class="num">831.98</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:11%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">995.83</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+19.7%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">14</td>
+        <td><strong>HS 39</strong> · Plastics &amp; Art.</td>
+        <td class="num">951.62</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:9%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">835.19</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-12.2%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">15</td>
+        <td><strong>HS 73</strong> · Iron/Steel Articles</td>
+        <td class="num">526.12</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">631.88</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+20.1%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">16</td>
+        <td><strong>HS 61</strong> · Apparel (Knitted)</td>
+        <td class="num">397.24</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">627.57</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+58.0%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">17</td>
+        <td><strong>HS 32</strong> · Dyes, Pigments/Inks</td>
+        <td class="num">628.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">623.57</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-0.8%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">18</td>
+        <td><strong>HS 90</strong> · Optical / Med / Prec.</td>
+        <td class="num">648.40</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">613.52</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-5.4%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">19</td>
+        <td><strong>HS 23</strong> · Food Residue/Feed</td>
+        <td class="num">548.04</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:6%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">543.05</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-0.9%</span></td>
+      </tr>
+      <tr>
+        <td class="c-rank">20</td>
+        <td><strong>HS 42</strong> · Leather Goods</td>
+        <td class="num">486.56</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:6%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">530.63</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+9.1%</span></td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-note">
+        <span>Source: DGCI&amp;S / TradeStat EIDB (tradestat.commerce.gov.in), pulled 26 Dec 2026 • Values in ₹ Crore • Aggregated from all 5,526 Import &amp; 5,719 Export 8-digit records.</span>
+        <span>Deficit: −₹1,35,900 Cr (FY 2025–26 vs −₹1,07,015 Cr FY 2024–25).</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: 8-DIGIT TOP 20 VOLUME ==================== -->
+    <section class="slide hidden" data-page="7">
+      <div class="slide-head" style="padding-bottom:10px;">
+        <div>
+          <span class="pill">Slide 7 / 8 • 8-Digit Exact SKU Volume (FY 2024–25 vs 2025–26)</span>
+          <h2 class="slide-title" style="font-size:1.65rem;">Top 20 Imports &amp; Exports — Exact 8-Digit HS Codes (₹ Crore)</h2>
+          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
+            Precision product view across <strong>5,526 Import SKUs</strong> &amp; <strong>5,719 Export SKUs</strong>. <em>Click any row (in browser) for the full official DGCI&amp;S description.</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:14px;">
+        <div class="panel accent-saffron dense-panel">
+          <div class="panel-title">
+            <span>Top 20 Imports (Japan → India)</span>
+            <span class="chip">₹72,587 Cr • 38.3% • Top-100 ≥ ₹331.7 Cr</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26 (₹ Cr)</th><th class="r">YoY %</th></tr>
+              </thead>
+              <tbody>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74031100" data-short="Refined Copper Cathodes" data-full="CATHODS AND SECTNS OF CATHODS OF REFIND COP" data-y24="14,017.32" data-y25="18,596.40" data-diff="+4579.08" data-g="+32.67%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">74031100</span> Refined Copper Cathodes</td>
+        <td class="num">14,017.32</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">18,596.40</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+32.7%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28439012" data-short="Pt / Rh / Pd Noble Metal Sol." data-full="NOBLE METAL SOLUTIONS OF PLATINUM,RHODIUM AND PALLADIUM" data-y24="7,985.59" data-y25="11,357.46" data-diff="+3371.87" data-g="+42.22%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">28439012</span> Pt / Rh / Pd Noble Metal Sol.</td>
+        <td class="num">7,985.59</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:61%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">11,357.46</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+42.2%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87084000" data-short="Gear Boxes (Vehicles)" data-full="GEAR BOXES" data-y24="5,085.58" data-y25="7,535.09" data-diff="+2449.51" data-g="+48.17%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">87084000</span> Gear Boxes (Vehicles)</td>
+        <td class="num">5,085.58</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:40%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">7,535.09</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+48.2%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="29024300" data-short="P-Xylene (Petrochemical)" data-full="P-XYLENE" data-y24="4,271.27" data-y25="3,784.50" data-diff="-486.77" data-g="-11.40%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">29024300</span> P-Xylene (Petrochemical)</td>
+        <td class="num">4,271.27</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:20%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">3,784.50</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-11.4%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28433000" data-short="Gold Compounds" data-full="GOLD COMPOUNDS" data-y24="10,406.76" data-y25="3,460.36" data-diff="-6946.40" data-g="-66.75%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">28433000</span> Gold Compounds</td>
+        <td class="num">10,406.76</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:19%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">3,460.36</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-66.8%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85423100" data-short="Digital Integrated Circuits" data-full="MONOLITHIC INTEGRATED CIRCUITS - DIGITAL" data-y24="2,046.56" data-y25="2,518.29" data-diff="+471.73" data-g="+23.05%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">85423100</span> Digital Integrated Circuits</td>
+        <td class="num">2,046.56</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:14%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,518.29</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+23.1%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="39041020" data-short="Suspension Grade PVC Resin" data-full="SUSPENSION GRADE PVC RESIN" data-y24="2,597.24" data-y25="2,477.83" data-diff="-119.41" data-g="-4.60%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">39041020</span> Suspension Grade PVC Resin</td>
+        <td class="num">2,597.24</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:13%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,477.83</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-4.6%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84798999" data-short="Specialized Industrial Machines" data-full="OTHERS-OF-OTHR MCHN ANDMCHNCL APPLNCS OF HDG 8479" data-y24="1,471.81" data-y25="2,456.59" data-diff="+984.78" data-g="+66.91%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">84798999</span> Specialized Industrial Machines</td>
+        <td class="num">1,471.81</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:13%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,456.59</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+66.9%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72083940" data-short="Hot-Rolled Steel Coils (&lt;3mm)" data-full="STRIPS OF FLAT-ROLD PRDCTS IN COILS OF A THCKNS&lt; 3 MM HOT-RLD,EXCL.PICKL" data-y24="3,473.27" data-y25="2,278.06" data-diff="-1195.21" data-g="-34.41%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">72083940</span> Hot-Rolled Steel Coils (&lt;3mm)</td>
+        <td class="num">3,473.27</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:12%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,278.06</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-34.4%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="89080000" data-short="Vessels for Breaking Up" data-full="VSSLS AND OTHR FLOATNG STRCTRS FR BREAKNG UP" data-y24="944.56" data-y25="2,223.32" data-diff="+1278.76" data-g="+135.38%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">89080000</span> Vessels for Breaking Up</td>
+        <td class="num">944.56</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:12%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,223.32</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+135.4%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87089900" data-short="Other Vehicle Parts &amp; Acc." data-full="OTR PRTSANDACCSSRS OF VHCLS OF HDG 8701-8705" data-y24="1,286.20" data-y25="2,113.28" data-diff="+827.08" data-g="+64.30%">
+        <td class="c-rank">11</td>
+        <td><span class="hs-code">87089900</span> Other Vehicle Parts &amp; Acc.</td>
+        <td class="num">1,286.20</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:11%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">2,113.28</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+64.3%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28439019" data-short="Other Precious Metal Comp." data-full="OTHER COMPOUNDS" data-y24="743.75" data-y25="1,919.57" data-diff="+1175.82" data-g="+158.09%">
+        <td class="c-rank">12</td>
+        <td><span class="hs-code">28439019</span> Other Precious Metal Comp.</td>
+        <td class="num">743.75</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:10%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,919.57</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+158.1%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72251100" data-short="GO Electrical Silicon Steel" data-full="FLT-RLD PRDCTS OF SILICON ELCTRCL STL GRAIN ORIENTED" data-y24="1,495.85" data-y25="1,876.68" data-diff="+380.83" data-g="+25.46%">
+        <td class="c-rank">13</td>
+        <td><span class="hs-code">72251100</span> GO Electrical Silicon Steel</td>
+        <td class="num">1,495.85</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:10%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,876.68</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+25.5%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="90318000" data-short="Measuring &amp; Checking Instr." data-full="OTHR MSRNGANDCHCKNG INSTRMNTS,APPLNCSANDMCHNS" data-y24="1,159.86" data-y25="1,510.79" data-diff="+350.93" data-g="+30.26%">
+        <td class="c-rank">14</td>
+        <td><span class="hs-code">90318000</span> Measuring &amp; Checking Instr.</td>
+        <td class="num">1,159.86</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,510.79</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+30.3%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84111200" data-short="Turbo-Jets (&gt;25 kN)" data-full="TURBO-JETS OF A THRUST&gt;25 KN" data-y24="2,066.45" data-y25="1,508.15" data-diff="-558.30" data-g="-27.02%">
+        <td class="c-rank">15</td>
+        <td><span class="hs-code">84111200</span> Turbo-Jets (&gt;25 kN)</td>
+        <td class="num">2,066.45</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,508.15</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-27.0%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84571010" data-short="Horizontal Machining Centres" data-full="MACHINING CENTRES HORIZONTAL" data-y24="1,151.05" data-y25="1,507.51" data-diff="+356.46" data-g="+30.97%">
+        <td class="c-rank">16</td>
+        <td><span class="hs-code">84571010</span> Horizontal Machining Centres</td>
+        <td class="num">1,151.05</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,507.51</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+31.0%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="71069221" data-short="Fine Silver (≥99.9%)" data-full="CONTAINING 99.9 PERCENT OR MORE BY WEIGHT OF SILVER" data-y24="0.00" data-y25="1,404.91" data-diff="+1404.91" data-g="NEW (FY24 = ₹0)">
+        <td class="c-rank">17</td>
+        <td><span class="hs-code">71069221</span> Fine Silver (≥99.9%)</td>
+        <td class="num">0.00</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,404.91</span>
+        </td>
+        <td class="num"><span class="pill-mini new">NEW</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85423900" data-short="Other Electronic ICs" data-full="OTHERS-OF-OTHERS-OF-ELCTRNC INTEGRTD CIRCUITS AND MICRO-ASSMBLS" data-y24="1,149.96" data-y25="1,364.43" data-diff="+214.47" data-g="+18.65%">
+        <td class="c-rank">18</td>
+        <td><span class="hs-code">85423900</span> Other Electronic ICs</td>
+        <td class="num">1,149.96</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,364.43</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+18.7%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85412900" data-short="Other Transistors (Non-Photo)" data-full="OTHER TRANSISTOR,OTHER THAN PHOTOSENSITIVE TRANSISTORS" data-y24="1,009.15" data-y25="1,351.64" data-diff="+342.49" data-g="+33.94%">
+        <td class="c-rank">19</td>
+        <td><span class="hs-code">85412900</span> Other Transistors (Non-Photo)</td>
+        <td class="num">1,009.15</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,351.64</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+33.9%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74081190" data-short="Copper Wire (&gt;6mm dia.)" data-full="OTHR COPPR WIRE WTH MAX CRS-SEC DIAMTR&gt;6MM" data-y24="480.17" data-y25="1,341.70" data-diff="+861.53" data-g="+179.42%">
+        <td class="c-rank">20</td>
+        <td><span class="hs-code">74081190</span> Copper Wire (&gt;6mm dia.)</td>
+        <td class="num">480.17</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt">1,341.70</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+179.4%</span></td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel accent-blue dense-panel">
+          <div class="panel-title blue">
+            <span>Top 20 Exports (India → Japan)</span>
+            <span class="chip">₹23,063 Cr • 43.2% • Top-100 ≥ ₹84.5 Cr</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26 (₹ Cr)</th><th class="r">YoY %</th></tr>
+              </thead>
+              <tbody>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87032291" data-short="Petrol Cars (1000–1500 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;=1000CC BUT &lt; 1500CC WTH SPRK-IGNTN" data-y24="6,149.87" data-y25="6,124.07" data-diff="-25.80" data-g="-0.42%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">87032291</span> Petrol Cars (1000–1500 cc)</td>
+        <td class="num">6,149.87</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">6,124.07</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-0.4%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="84111200" data-short="Turbo-Jets (&gt;25 kN)" data-full="TURBO-JETS OF A THRUST&gt;25 KN" data-y24="2,343.29" data-y25="2,988.43" data-diff="+645.14" data-g="+27.53%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">84111200</span> Turbo-Jets (&gt;25 kN)</td>
+        <td class="num">2,343.29</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:49%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">2,988.43</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+27.5%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="76011010" data-short="Aluminium Ingots (Unalloyed)" data-full="ALUMINIUM INGOTS-NOT ALLOYED" data-y24="2,175.98" data-y25="2,428.57" data-diff="+252.59" data-g="+11.61%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">76011010</span> Aluminium Ingots (Unalloyed)</td>
+        <td class="num">2,175.98</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:40%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">2,428.57</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+11.6%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061720" data-short="Vannamei Shrimp" data-full="VANNAMEI SHRIMP (LITOPENAEUS VANNAMEI)" data-y24="1,267.06" data-y25="1,526.94" data-diff="+259.88" data-g="+20.51%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">03061720</span> Vannamei Shrimp</td>
+        <td class="num">1,267.06</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:25%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,526.94</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+20.5%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="71023910" data-short="Cut/Worked Diamonds" data-full="DIAMOND(OTHR THN INDSTRL DIAMOND)CUT OR OTHERWISE WORKED BUT NOT MOUNTED OR SET" data-y24="1,385.20" data-y25="1,317.95" data-diff="-67.25" data-g="-4.85%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">71023910</span> Cut/Worked Diamonds</td>
+        <td class="num">1,385.20</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:22%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,317.95</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-4.9%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="72023000" data-short="Ferro-Silico-Manganese" data-full="FERRO-SILICO-MANGANESE" data-y24="907.91" data-y25="1,091.59" data-diff="+183.68" data-g="+20.23%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">72023000</span> Ferro-Silico-Manganese</td>
+        <td class="num">907.91</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:18%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">1,091.59</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+20.2%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="27101221" data-short="Light Naphtha" data-full="LIGHT NAPHTHA" data-y24="1,017.70" data-y25="968.83" data-diff="-48.87" data-g="-4.80%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">27101221</span> Light Naphtha</td>
+        <td class="num">1,017.70</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:16%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">968.83</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-4.8%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="76012010" data-short="Aluminium Ingots (Alloyed)" data-full="ALUMINIUM INGOTS -ALLOYED" data-y24="596.59" data-y25="787.59" data-diff="+191.00" data-g="+32.02%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">76012010</span> Aluminium Ingots (Alloyed)</td>
+        <td class="num">596.59</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:13%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">787.59</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+32.0%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03049900" data-short="Frozen Fish Fillets/Meat" data-full="OTHERS-OF-OTHERS-OF-FISH FILLETS AND OTHER FISH MEAT (WHETHER OR NOT MINCED), FRESH, CHILLED OR FROZEN" data-y24="651.40" data-y25="736.58" data-diff="+85.18" data-g="+13.08%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">03049900</span> Frozen Fish Fillets/Meat</td>
+        <td class="num">651.40</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:12%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">736.58</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+13.1%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061740" data-short="Black Tiger Shrimp" data-full="BLACK TIGER SHRIMP (PENAEUS MONODON)" data-y24="397.66" data-y25="607.59" data-diff="+209.93" data-g="+52.79%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">03061740</span> Black Tiger Shrimp</td>
+        <td class="num">397.66</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:10%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">607.59</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+52.8%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87089900" data-short="Other Vehicle Parts &amp; Acc." data-full="OTR PRTSANDACCSSRS OF VHCLS OF HDG 8701-8705" data-y24="537.31" data-y25="567.94" data-diff="+30.63" data-g="+5.70%">
+        <td class="c-rank">11</td>
+        <td><span class="hs-code">87089900</span> Other Vehicle Parts &amp; Acc.</td>
+        <td class="num">537.31</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:9%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">567.94</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+5.7%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85171300" data-short="Smartphones" data-full="Smartphones" data-y24="4,399.95" data-y25="500.91" data-diff="-3899.04" data-g="-88.62%">
+        <td class="c-rank">12</td>
+        <td><span class="hs-code">85171300</span> Smartphones</td>
+        <td class="num">4,399.95</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">500.91</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-88.6%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85256000" data-short="Radio/Comm. Transceivers" data-full="TRANSMISSION APPARATUS INCORPORATING RECEPTION APPARATUS" data-y24="0.13" data-y25="465.02" data-diff="+464.89" data-g="+371062.69%">
+        <td class="c-rank">13</td>
+        <td><span class="hs-code">85256000</span> Radio/Comm. Transceivers</td>
+        <td class="num">0.13</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:8%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">465.02</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+371,063%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87033291" data-short="Diesel Cars (1500–2500 cc)" data-full="MOTOR CAR CYLNDR CPCTY&gt;1500 CC BT&lt;=2500 CCWTH CMPRSN IGNTN" data-y24="481.85" data-y25="454.34" data-diff="-27.51" data-g="-5.71%">
+        <td class="c-rank">14</td>
+        <td><span class="hs-code">87033291</span> Diesel Cars (1500–2500 cc)</td>
+        <td class="num">481.85</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">454.34</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-5.7%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="72024100" data-short="Ferro-Chromium (&gt;4% C)" data-full="FERRO-CHROMIUM CARBON CONTNG&gt;4% BY WT" data-y24="422.29" data-y25="429.83" data-diff="+7.54" data-g="+1.79%">
+        <td class="c-rank">15</td>
+        <td><span class="hs-code">72024100</span> Ferro-Chromium (&gt;4% C)</td>
+        <td class="num">422.29</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">429.83</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+1.8%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061790" data-short="Other Shrimps &amp; Prawns" data-full="OTHER SHRIMPS AND PRAWNS" data-y24="430.42" data-y25="429.29" data-diff="-1.13" data-g="-0.26%">
+        <td class="c-rank">16</td>
+        <td><span class="hs-code">03061790</span> Other Shrimps &amp; Prawns</td>
+        <td class="num">430.42</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">429.29</span>
+        </td>
+        <td class="num"><span class="neg-val" style="font-weight:800;">-0.3%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="30049099" data-short="Retail Medicines (NES)" data-full="OTHER MEDCNE PUT UP FOR RETAIL SALE N.E.S" data-y24="319.09" data-y25="421.09" data-diff="+102.00" data-g="+31.96%">
+        <td class="c-rank">17</td>
+        <td><span class="hs-code">30049099</span> Retail Medicines (NES)</td>
+        <td class="num">319.09</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">421.09</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+32.0%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="28230090" data-short="Other Titanium Oxides" data-full="OTHER TITANIUM OXIDES" data-y24="290.98" data-y25="418.39" data-diff="+127.41" data-g="+43.79%">
+        <td class="c-rank">18</td>
+        <td><span class="hs-code">28230090</span> Other Titanium Oxides</td>
+        <td class="num">290.98</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">418.39</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+43.8%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29339990" data-short="Heterocyclic Compounds" data-full="OTHERS-OF-OTHER HETERDCYCLIC CMPNDS WITH NITROGEN HETRO ATOM (S) ONLY" data-y24="308.33" data-y25="411.23" data-diff="+102.90" data-g="+33.38%">
+        <td class="c-rank">19</td>
+        <td><span class="hs-code">29339990</span> Heterocyclic Compounds</td>
+        <td class="num">308.33</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:7%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">411.23</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+33.4%</span></td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="54.18" data-y25="386.77" data-diff="+332.59" data-g="+613.88%">
+        <td class="c-rank">20</td>
+        <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
+        <td class="num">54.18</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:6%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt">386.77</span>
+        </td>
+        <td class="num"><span class="pos-val" style="font-weight:800;">+613.9%</span></td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-note">
+        <span>Key insight: Smartphones (85171300) fell −88.6% (₹4,400 → ₹501 Cr), driving most of Export HS 85's drop; Copper Cathodes (74031100) &amp; Gear Boxes (87084000) surged +32.7% &amp; +48.2%.</span>
+        <span>NEW = ₹0.00 Cr in FY 2024–25 (e.g. Fine Silver 71069221: ₹1,405 Cr).</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: TOP 20 GROWTH % INSIDE TOP 100 ==================== -->
+    <section class="slide hidden" data-page="8">
+      <div class="slide-head" style="padding-bottom:10px;">
+        <div>
+          <span class="pill gold">Slide 8 / 8 • High-Volume Growth Filter (Top 100 → Top 20 YoY %)</span>
+          <h2 class="slide-title" style="font-size:1.65rem;">Fastest YoY Growers <em>Inside</em> the Top 100 by Volume (8-Digit HS)</h2>
+          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
+            Tiny-base spikes eliminated! Only items ranked <strong>#1–#100 by FY 2025–26 ₹ Cr</strong> are included (Imports ≥ <strong>₹331.67 Cr</strong> [62.6% share] · Exports ≥ <strong>₹84.49 Cr</strong> [67.8% share]), sorted highest YoY % downward.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:14px;">
+        <div class="panel accent-teal dense-panel">
+          <div class="panel-title green">
+            <span>Top 20 Growing Imports (Japan → India)</span>
+            <span class="chip">Pool: Top 100 (≥ ₹331.7 Cr)</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26</th><th class="r">YoY % (log bar)</th></tr>
+              </thead>
+              <tbody>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85075000" data-short="NiMH Rechargeable Batteries" data-full="NICKEL-METAL HYDRIDE" data-y24="12.67" data-y25="518.77" data-diff="+506.10" data-g="+3993.29%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">85075000</span> NiMH Rechargeable Batteries</td>
+        <td class="num">12.67</td>
+        <td class="num">518.77</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+3,993%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84772000" data-short="Rubber/Plastics Extruders" data-full="EXTRUDERS" data-y24="41.18" data-y25="542.31" data-diff="+501.13" data-g="+1216.93%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">84772000</span> Rubber/Plastics Extruders</td>
+        <td class="num">41.18</td>
+        <td class="num">542.31</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:86%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+1,217%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87033391" data-short="Diesel Cars (&gt;2500 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;2500 CC WTH CMPRSN IGNTN" data-y24="74.75" data-y25="534.48" data-diff="+459.73" data-g="+615.06%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">87033391</span> Diesel Cars (&gt;2500 cc)</td>
+        <td class="num">74.75</td>
+        <td class="num">534.48</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:78%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+615.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87034030" data-short="Hybrid Motor Cars" data-full="MOTOR CARS" data-y24="216.14" data-y25="1,092.79" data-diff="+876.65" data-g="+405.59%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">87034030</span> Hybrid Motor Cars</td>
+        <td class="num">216.14</td>
+        <td class="num">1,092.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:73%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+405.6%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72254019" data-short="Alloy Steel Flat (&gt;4.75mm)" data-full="OTHER QULTY OF THCKNS&gt;4.75 MM" data-y24="85.78" data-y25="422.35" data-diff="+336.57" data-g="+392.36%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">72254019</span> Alloy Steel Flat (&gt;4.75mm)</td>
+        <td class="num">85.78</td>
+        <td class="num">422.35</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:72%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+392.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84439952" data-short="Printer Cartridges / Toners" data-full="CARTRIDGES OR TONERS, WITHOUT PRINT HEAD ASSEMBLY" data-y24="118.36" data-y25="489.96" data-diff="+371.60" data-g="+313.95%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">84439952</span> Printer Cartridges / Toners</td>
+        <td class="num">118.36</td>
+        <td class="num">489.96</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:70%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+314.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="25030010" data-short="Refinery-Recovered Sulphur" data-full="SULPHUR RECOVERED AS BY-PRODUCT IN REFINING OF CRUDE OIL" data-y24="88.51" data-y25="364.09" data-diff="+275.58" data-g="+311.35%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">25030010</span> Refinery-Recovered Sulphur</td>
+        <td class="num">88.51</td>
+        <td class="num">364.09</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:70%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+311.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72251920" data-short="CR Non-GO Silicon Steel" data-full="FLT-RLD PRDCTS OF SILICON ELCTRCL STEEL OTHR THAN GRAIN ORIENTED: COLD ROLLED" data-y24="103.05" data-y25="417.89" data-diff="+314.84" data-g="+305.52%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">72251920</span> CR Non-GO Silicon Steel</td>
+        <td class="num">103.05</td>
+        <td class="num">417.89</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:69%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+305.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85044090" data-short="Static Converters (Power)" data-full="OTHERS-OF-STATIC CONVERTERS" data-y24="263.96" data-y25="1,001.41" data-diff="+737.45" data-g="+279.38%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">85044090</span> Static Converters (Power)</td>
+        <td class="num">263.96</td>
+        <td class="num">1,001.41</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:68%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+279.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="38151290" data-short="Precious-Metal Catalysts" data-full="OTHERS-OF-SUPPRTD CATALYSTS WTH PRCUS MTL/ITS CMPNDS" data-y24="135.80" data-y25="390.37" data-diff="+254.57" data-g="+187.46%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">38151290</span> Precious-Metal Catalysts</td>
+        <td class="num">135.80</td>
+        <td class="num">390.37</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:64%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+187.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74081190" data-short="Copper Wire (&gt;6mm dia.)" data-full="OTHR COPPR WIRE WTH MAX CRS-SEC DIAMTR&gt;6MM" data-y24="480.17" data-y25="1,341.70" data-diff="+861.53" data-g="+179.42%">
+        <td class="c-rank">11</td>
+        <td><span class="hs-code">74081190</span> Copper Wire (&gt;6mm dia.)</td>
+        <td class="num">480.17</td>
+        <td class="num">1,341.70</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:63%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+179.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28439019" data-short="Other Precious Metal Comp." data-full="OTHER COMPOUNDS" data-y24="743.75" data-y25="1,919.57" data-diff="+1175.82" data-g="+158.09%">
+        <td class="c-rank">12</td>
+        <td><span class="hs-code">28439019</span> Other Precious Metal Comp.</td>
+        <td class="num">743.75</td>
+        <td class="num">1,919.57</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:62%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+158.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="70022090" data-short="Other Glass Rods" data-full="OTHR GLS RODS" data-y24="260.81" data-y25="642.91" data-diff="+382.10" data-g="+146.50%">
+        <td class="c-rank">13</td>
+        <td><span class="hs-code">70022090</span> Other Glass Rods</td>
+        <td class="num">260.81</td>
+        <td class="num">642.91</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:61%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+146.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="89080000" data-short="Vessels for Breaking Up" data-full="VSSLS AND OTHR FLOATNG STRCTRS FR BREAKNG UP" data-y24="944.56" data-y25="2,223.32" data-diff="+1278.76" data-g="+135.38%">
+        <td class="c-rank">14</td>
+        <td><span class="hs-code">89080000</span> Vessels for Breaking Up</td>
+        <td class="num">944.56</td>
+        <td class="num">2,223.32</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:60%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+135.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="40118000" data-short="Constr./Mining Tyres" data-full="OF A KIND USED ON CONSTRUCTION, MINING OR INDUSTRIAL HANDLING VEHICLES AND MACHINES" data-y24="161.62" data-y25="360.55" data-diff="+198.93" data-g="+123.08%">
+        <td class="c-rank">15</td>
+        <td><span class="hs-code">40118000</span> Constr./Mining Tyres</td>
+        <td class="num">161.62</td>
+        <td class="num">360.55</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:59%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+123.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="169.09" data-y25="362.49" data-diff="+193.40" data-g="+114.37%">
+        <td class="c-rank">16</td>
+        <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
+        <td class="num">169.09</td>
+        <td class="num">362.49</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+114.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="90328990" data-short="Auto Control Instruments" data-full="OTHR ATMTC RGLTNG/CNTRLNG INSTRMNTSANDAPPRTS" data-y24="433.16" data-y25="915.34" data-diff="+482.18" data-g="+111.32%">
+        <td class="c-rank">17</td>
+        <td><span class="hs-code">90328990</span> Auto Control Instruments</td>
+        <td class="num">433.16</td>
+        <td class="num">915.34</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+111.3%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87083000" data-short="Mounted Brake Linings" data-full="MOUNTED BRAKE LININGS" data-y24="338.89" data-y25="709.72" data-diff="+370.83" data-g="+109.42%">
+        <td class="c-rank">18</td>
+        <td><span class="hs-code">87083000</span> Mounted Brake Linings</td>
+        <td class="num">338.89</td>
+        <td class="num">709.72</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+109.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="27131290" data-short="Calcined Petroleum Coke" data-full="OTHERS-OF-PETROLEUM COKE CALCINED" data-y24="218.68" data-y25="452.57" data-diff="+233.89" data-g="+106.96%">
+        <td class="c-rank">19</td>
+        <td><span class="hs-code">27131290</span> Calcined Petroleum Coke</td>
+        <td class="num">218.68</td>
+        <td class="num">452.57</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:57%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+107.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85258900" data-short="Digital/Video Cameras" data-full="Television cameras, digital cameras and vidcamera recorders others" data-y24="420.96" data-y25="798.89" data-diff="+377.93" data-g="+89.78%">
+        <td class="c-rank">20</td>
+        <td><span class="hs-code">85258900</span> Digital/Video Cameras</td>
+        <td class="num">420.96</td>
+        <td class="num">798.89</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:56%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+89.8%</span>
+        </td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel accent-blue dense-panel">
+          <div class="panel-title teal">
+            <span>Top 20 Growing Exports (India → Japan)</span>
+            <span class="chip">Pool: Top 100 (≥ ₹84.5 Cr)</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl">
+              <thead>
+                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26</th><th class="r">YoY % (log bar)</th></tr>
+              </thead>
+              <tbody>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85256000" data-short="Radio/Comm. Transceivers" data-full="TRANSMISSION APPARATUS INCORPORATING RECEPTION APPARATUS" data-y24="0.13" data-y25="465.02" data-diff="+464.89" data-g="+371062.69%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">85256000</span> Radio/Comm. Transceivers</td>
+        <td class="num">0.13</td>
+        <td class="num">465.02</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+371,063%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="38089350" data-short="Weedicides / Herbicides" data-full="WEEDICIDES AND WEED KILLING AGENTS" data-y24="8.49" data-y25="116.80" data-diff="+108.31" data-g="+1276.23%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">38089350</span> Weedicides / Herbicides</td>
+        <td class="num">8.49</td>
+        <td class="num">116.80</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:56%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+1,276%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="54.18" data-y25="386.77" data-diff="+332.59" data-g="+613.88%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
+        <td class="num">54.18</td>
+        <td class="num">386.77</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:50%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+613.9%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="61071100" data-short="Cotton Underpants &amp; Briefs" data-full="UNDERPANTS AND BRIEFS OF COTTON" data-y24="32.50" data-y25="132.85" data-diff="+100.35" data-g="+308.76%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">61071100</span> Cotton Underpants &amp; Briefs</td>
+        <td class="num">32.50</td>
+        <td class="num">132.85</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:45%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+308.8%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="76012090" data-short="Other Aluminium Alloys" data-full="OTHER ALUMINIUM ALLOYS" data-y24="22.59" data-y25="90.47" data-diff="+67.88" data-g="+300.42%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">76012090</span> Other Aluminium Alloys</td>
+        <td class="num">22.59</td>
+        <td class="num">90.47</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:45%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+300.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="84133010" data-short="Diesel Fuel Inject. Pumps" data-full="INJECTION PUMPS FOR DIESEL ENGINES" data-y24="39.93" data-y25="126.15" data-diff="+86.22" data-g="+215.97%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">84133010</span> Diesel Fuel Inject. Pumps</td>
+        <td class="num">39.93</td>
+        <td class="num">126.15</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:42%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+216.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87038030" data-short="Electric Motor Cars (EV)" data-full="MOTOR CARS" data-y24="91.65" data-y25="261.80" data-diff="+170.15" data-g="+185.65%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">87038030</span> Electric Motor Cars (EV)</td>
+        <td class="num">91.65</td>
+        <td class="num">261.80</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:41%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+185.7%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="04081100" data-short="Dried Egg Yolks" data-full="EGG YOLKS DRIED" data-y24="34.70" data-y25="88.11" data-diff="+53.41" data-g="+153.94%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">04081100</span> Dried Egg Yolks</td>
+        <td class="num">34.70</td>
+        <td class="num">88.11</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:40%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+153.9%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85451100" data-short="Furnace Carbon Electrodes" data-full="ELECTRODES OF A KIND USED FOR FURNACES" data-y24="76.31" data-y25="190.86" data-diff="+114.55" data-g="+150.10%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">85451100</span> Furnace Carbon Electrodes</td>
+        <td class="num">76.31</td>
+        <td class="num">190.86</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:40%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+150.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29239000" data-short="Quaternary Ammonium Salts" data-full="OTHER QUATERNARY AMMONIUM SALTS AND HYDROXDELECITHINS AND OTHR PHOSPHOAMINOLIPIDS" data-y24="45.83" data-y25="104.22" data-diff="+58.39" data-g="+127.40%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">29239000</span> Quaternary Ammonium Salts</td>
+        <td class="num">45.83</td>
+        <td class="num">104.22</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:38%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+127.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85076000" data-short="Lithium-Ion Batteries" data-full="LITHIUM-ION" data-y24="106.28" data-y25="237.53" data-diff="+131.25" data-g="+123.49%">
+        <td class="c-rank">11</td>
+        <td><span class="hs-code">85076000</span> Lithium-Ion Batteries</td>
+        <td class="num">106.28</td>
+        <td class="num">237.53</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:38%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+123.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87112019" data-short="Scooters (75–250 cc)" data-full="SCOOTERS WTH CYLNDR CPCTY &gt;75 BT&lt;=250 CC" data-y24="56.46" data-y25="111.19" data-diff="+54.73" data-g="+96.94%">
+        <td class="c-rank">12</td>
+        <td><span class="hs-code">87112019</span> Scooters (75–250 cc)</td>
+        <td class="num">56.46</td>
+        <td class="num">111.19</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+96.9%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29061110" data-short="Natural Menthol" data-full="NATURAL MENTHOL" data-y24="43.96" data-y25="84.98" data-diff="+41.02" data-g="+93.29%">
+        <td class="c-rank">13</td>
+        <td><span class="hs-code">29061110</span> Natural Menthol</td>
+        <td class="num">43.96</td>
+        <td class="num">84.98</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+93.3%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="35021100" data-short="Dried Egg Albumin" data-full="DRIED (EGG ALBUMIN )" data-y24="54.32" data-y25="100.15" data-diff="+45.83" data-g="+84.39%">
+        <td class="c-rank">14</td>
+        <td><span class="hs-code">35021100</span> Dried Egg Albumin</td>
+        <td class="num">54.32</td>
+        <td class="num">100.15</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+84.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87032391" data-short="Petrol Cars (1500–3000 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;=1500CC BUT &lt;3000CC WTH SPRK-IGNTN" data-y24="147.19" data-y25="259.22" data-diff="+112.03" data-g="+76.11%">
+        <td class="c-rank">15</td>
+        <td><span class="hs-code">87032391</span> Petrol Cars (1500–3000 cc)</td>
+        <td class="num">147.19</td>
+        <td class="num">259.22</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:35%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+76.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87113020" data-short="Motorcycles (250–500 cc)" data-full="MOTR CYCLS WTH CYLNDR CPCTY &gt;250 BT&lt;=500CC" data-y24="160.55" data-y25="277.02" data-diff="+116.47" data-g="+72.54%">
+        <td class="c-rank">16</td>
+        <td><span class="hs-code">87113020</span> Motorcycles (250–500 cc)</td>
+        <td class="num">160.55</td>
+        <td class="num">277.02</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:34%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+72.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="61091000" data-short="Cotton T-Shirts" data-full="T-SHIRTS ETC OF COTTON" data-y24="90.98" data-y25="155.79" data-diff="+64.81" data-g="+71.24%">
+        <td class="c-rank">17</td>
+        <td><span class="hs-code">61091000</span> Cotton T-Shirts</td>
+        <td class="num">90.98</td>
+        <td class="num">155.79</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:34%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+71.2%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="38021000" data-short="Activated Carbon" data-full="ACTIVATED CARBON" data-y24="100.61" data-y25="159.80" data-diff="+59.19" data-g="+58.83%">
+        <td class="c-rank">18</td>
+        <td><span class="hs-code">38021000</span> Activated Carbon</td>
+        <td class="num">100.61</td>
+        <td class="num">159.80</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:33%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+58.8%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29332990" data-short="Imidazole Compounds" data-full="OTHER COMPNDS CNTNG AN UNFUSED IMIDAZOLE RING (W/N HYDRGNTD ) IN STRUCTURE" data-y24="91.52" data-y25="142.83" data-diff="+51.31" data-g="+56.07%">
+        <td class="c-rank">19</td>
+        <td><span class="hs-code">29332990</span> Imidazole Compounds</td>
+        <td class="num">91.52</td>
+        <td class="num">142.83</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:33%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+56.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061740" data-short="Black Tiger Shrimp" data-full="BLACK TIGER SHRIMP (PENAEUS MONODON)" data-y24="397.66" data-y25="607.59" data-diff="+209.93" data-g="+52.79%">
+        <td class="c-rank">20</td>
+        <td><span class="hs-code">03061740</span> Black Tiger Shrimp</td>
+        <td class="num">397.66</td>
+        <td class="num">607.59</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:32%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+52.8%</span>
+        </td>
+      </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-note">
+        <span>Excluded from % rank (FY24 = ₹0.00 Cr, new in Top 100): <strong>Imports</strong> 71069221 Fine Silver (₹1,405 Cr), 71081210 Gold (₹990 Cr) · <strong>Exports</strong> 27101229 Naphtha (₹385 Cr), 38089362/99 Agro-chem (₹121/114 Cr), 29034200 HFC-32 (₹96 Cr).</span>
+        <span>Log-scaled bars show both +53% and +371K% clearly. Click any row for full description.</span>
+      </div>
+    </section>
+
+    <!-- SKU Detail Modal (Interactive HTML view) -->
+    <div id="skuModal" class="no-print modal-backdrop" style="display:none;">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+          <div>
+            <div id="mSide" class="pill" style="margin-bottom:6px;">IMPORT</div>
+            <h3 id="mTitle" style="font-size:1.35rem; font-weight:900; color:#fff;">HS Code</h3>
+          </div>
+          <button class="btn" id="mClose" style="padding:6px 12px;">✕</button>
+        </div>
+        <div id="mFull" style="font-size:0.86rem; color:#cbd5e1; background:rgba(255,255,255,0.04); border:1px solid var(--border); padding:12px; border-radius:10px; line-height:1.45;"></div>
+        <div class="grid-3" style="gap:10px;">
+          <div class="kpi"><div class="k-label">FY 2024–25</div><div id="mY24" class="k-val" style="font-size:1.35rem;">—</div><div class="k-sub">₹ Crore</div></div>
+          <div class="kpi blue"><div class="k-label">FY 2025–26</div><div id="mY25" class="k-val" style="font-size:1.35rem;">—</div><div class="k-sub">₹ Crore</div></div>
+          <div class="kpi teal"><div class="k-label">YoY Change</div><div id="mG" class="k-val" style="font-size:1.35rem;">—</div><div id="mDiff" class="k-sub">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Prev / Dots / Next -->
+    <div class="bottom-nav no-print">
+      <button class="btn" id="prevBtn" style="padding:11px 22px; font-size:0.88rem;">← Previous</button>
+      <div class="dots" id="dotsWrap">
+        <button class="dot" data-goto="1" aria-label="Slide 1"></button>
+        <button class="dot" data-goto="2" aria-label="Slide 2"></button>
+        <button class="dot" data-goto="3" aria-label="Slide 3"></button>
+        <button class="dot" data-goto="4" aria-label="Slide 4"></button>
+        <button class="dot" data-goto="5" aria-label="Slide 5"></button>
+        <button class="dot" data-goto="6" aria-label="Slide 6"></button>
+        <button class="dot" data-goto="7" aria-label="Slide 7"></button>
+        <button class="dot" data-goto="8" aria-label="Slide 8"></button>
+      </div>
+      <button class="btn primary" id="nextBtn" style="padding:11px 24px; font-size:0.88rem;">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const total = 8;
+    let current = 1;
+    let showAll = false;
+    let basePx = 18;
+    let autoTimer = null;
+    let tickTimer = null;
+    let tickPct = 0;
+    const AUTO_MS = 8000;
+
+    const names = [
+      '',
+      'Executive Dashboard',
+      'Non-IT / SSW & 2027 Ikusei Shuro',
+      'IT Careers & Live Portals',
+      '3–6 Month Japanese Training Model',
+      'Satara–Japan Micro-Trade & 90-Day Plan',
+      '2-Digit Top 20 Imports & Exports (₹ Cr)',
+      '8-Digit Top 20 Imports & Exports (₹ Cr)',
+      'Top 20 YoY Growth % Inside Top 100 (8-Digit)'
+    ];
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navBtns = Array.from(document.querySelectorAll('.nav-btn'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const counter = document.getElementById('counter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const allBtn = document.getElementById('allBtn');
+    const autoBtn = document.getElementById('autoBtn');
+    const fullBtn = document.getElementById('fullBtn');
+    const fontReadout = document.getElementById('fontReadout');
+    const autoProgress = document.getElementById('autoProgress');
+
+    function render() {
+      slides.forEach(s => {
+        const p = Number(s.dataset.page);
+        s.classList.toggle('hidden', !showAll && p !== current);
+      });
+      navBtns.forEach(b => {
+        b.classList.toggle('active', !showAll && Number(b.dataset.goto) === current);
+      });
+      dots.forEach(d => {
+        d.classList.toggle('active', !showAll && Number(d.dataset.goto) === current);
+      });
+      if (showAll) {
+        counter.innerHTML = '<strong>All 8 Slides</strong> — Scroll or press PDF to print';
+        allBtn.textContent = 'Slides';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+      } else {
+        counter.innerHTML = `<strong>Slide ${current} / ${total}</strong> — ${names[current]}`;
+        allBtn.textContent = 'All';
+        prevBtn.disabled = current === 1;
+        nextBtn.disabled = current === total;
+      }
+    }
+
+    function goto(p) {
+      if (p < 1) p = total;
+      if (p > total) p = 1;
+      showAll = false;
+      current = p;
+      tickPct = 0;
+      autoProgress.style.width = autoTimer ? '0%' : '0%';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopAuto() {
+      clearInterval(autoTimer);
+      clearInterval(tickTimer);
+      autoTimer = null;
+      tickTimer = null;
+      tickPct = 0;
+      autoProgress.style.width = '0%';
+      autoBtn.textContent = '▶ Play';
+      autoBtn.classList.remove('active');
+    }
+
+    function toggleAuto() {
+      if (autoTimer) {
+        stopAuto();
+        return;
+      }
+      showAll = false;
+      render();
+      autoBtn.textContent = '❚❚ Pause';
+      autoBtn.classList.add('active');
+      tickPct = 0;
+      tickTimer = setInterval(() => {
+        tickPct = Math.min(100, tickPct + 100 / (AUTO_MS / 100));
+        autoProgress.style.width = tickPct + '%';
+      }, 100);
+      autoTimer = setInterval(() => goto(current + 1), AUTO_MS);
+    }
+
+    document.querySelectorAll('[data-goto]').forEach(el => {
+      el.addEventListener('click', () => { stopAuto(); goto(Number(el.dataset.goto)); });
+    });
+    prevBtn.addEventListener('click', () => { stopAuto(); goto(Math.max(1, current - 1)); });
+    nextBtn.addEventListener('click', () => { stopAuto(); goto(Math.min(total, current + 1)); });
+    allBtn.addEventListener('click', () => { stopAuto(); showAll = !showAll; render(); });
+    autoBtn.addEventListener('click', toggleAuto);
+
+    document.getElementById('fontUp').addEventListener('click', () => {
+      basePx = Math.min(24, basePx + 2);
+      document.documentElement.style.setProperty('--base', basePx + 'px');
+      fontReadout.textContent = basePx + 'px';
+    });
+    document.getElementById('fontDown').addEventListener('click', () => {
+      basePx = Math.max(14, basePx - 2);
+      document.documentElement.style.setProperty('--base', basePx + 'px');
+      fontReadout.textContent = basePx + 'px';
+    });
+
+    fullBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fullBtn.textContent = document.fullscreenElement ? '✕ Exit' : '⛶ Full';
+    });
+
+    document.addEventListener('keydown', e => {
+      if (showAll) return;
+      if (e.key === 'ArrowRight') { stopAuto(); goto(Math.min(total, current + 1)); }
+      if (e.key === 'ArrowLeft') { stopAuto(); goto(Math.max(1, current - 1)); }
+    });
+
+    // Interactive SSW Bar Chart Filter (Slide 2)
+    const fBtns = Array.from(document.querySelectorAll('#sectorFilters button'));
+    const svgRows = Array.from(document.querySelectorAll('#sswBarSvg g[data-tags]'));
+    fBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        fBtns.forEach(b => b.classList.toggle('active', b === btn));
+        svgRows.forEach(g => {
+          const tags = (g.dataset.tags || '').split(' ');
+          g.style.opacity = (f === 'all' || tags.includes(f)) ? '1' : '0.18';
+        });
+      });
+    });
+
+    // Rock-solid PDF Print Preparation (fixes blank animation-frame pages & dimmed SVG filters)
+    let savedBeforePrint = null;
+    function prepareForPrint(darkMode) {
+      stopAuto();
+      savedBeforePrint = {
+        showAll,
+        current,
+        dark: document.documentElement.classList.contains('print-dark'),
+        svgOpacities: svgRows.map(g => g.style.opacity)
+      };
+      document.documentElement.classList.toggle('print-dark', Boolean(darkMode));
+      slides.forEach(s => {
+        s.classList.remove('hidden');
+        s.style.opacity = '1';
+        s.style.animation = 'none';
+        s.style.transform = 'none';
+      });
+      svgRows.forEach(g => { g.style.opacity = '1'; });
+    }
+    function restoreAfterPrint() {
+      if (!savedBeforePrint) return;
+      document.documentElement.classList.toggle('print-dark', savedBeforePrint.dark);
+      showAll = savedBeforePrint.showAll;
+      current = savedBeforePrint.current;
+      svgRows.forEach((g, i) => { g.style.opacity = savedBeforePrint.svgOpacities[i] || '1'; });
+      slides.forEach(s => {
+        s.style.opacity = '';
+        s.style.animation = '';
+        s.style.transform = '';
+      });
+      savedBeforePrint = null;
+      render();
+    }
+    function triggerPrint(darkMode) {
+      prepareForPrint(darkMode);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.print();
+      }));
+    }
+    document.getElementById('pdfLightBtn').addEventListener('click', () => triggerPrint(false));
+    document.getElementById('pdfDarkBtn').addEventListener('click', () => triggerPrint(true));
+    window.addEventListener('beforeprint', () => {
+      if (!savedBeforePrint) prepareForPrint(false);
+    });
+    window.addEventListener('afterprint', restoreAfterPrint);
+
+    // Interactive 8-digit SKU Detail Modal (Slides 7 & 8)
+    const skuModal = document.getElementById('skuModal');
+    if (skuModal) {
+      document.querySelectorAll('tr.sku-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          stopAuto();
+          const side = tr.dataset.side || '';
+          const mSide = document.getElementById('mSide');
+          mSide.textContent = side;
+          mSide.className = side.startsWith('EXPORT') ? 'pill blue' : 'pill';
+          document.getElementById('mTitle').textContent = `HS ${tr.dataset.hs} — ${tr.dataset.short}`;
+          document.getElementById('mFull').textContent = tr.dataset.full;
+          document.getElementById('mY24').textContent = `₹${tr.dataset.y24}`;
+          document.getElementById('mY25').textContent = `₹${tr.dataset.y25}`;
+          document.getElementById('mG').textContent = tr.dataset.g;
+          document.getElementById('mDiff').textContent = `Δ ₹${tr.dataset.diff} Cr`;
+          skuModal.style.display = 'flex';
+        });
+      });
+      document.getElementById('mClose').addEventListener('click', () => skuModal.style.display = 'none');
+      skuModal.addEventListener('click', e => { if (e.target === skuModal) skuModal.style.display = 'none'; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') skuModal.style.display = 'none'; });
+    }
+
+    render();
+  </script>
+</body>
+</html>
+
