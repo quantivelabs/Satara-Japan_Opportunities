@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Satara–Japan Executive Deck v2 | Rakshak Pratishthan</title>
+  <title>India–Japan Trade Corridor [INJA-TC] | DaAI Quantive Research Report</title>
   <style>
     :root {
       --bg: #030305;
@@ -104,17 +104,19 @@
       flex-shrink: 0;
     }
     .brand-kicker {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: none;
       color: var(--saffron);
+      line-height: 1.2;
     }
     .brand-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
       white-space: nowrap;
+      margin-top: 2px;
     }
 
     .controls {
@@ -861,6 +863,42 @@
       html.print-dark .pill-mini { background: rgba(250,204,21,0.25) !important; color: #fde047 !important; }
       .modal-backdrop { display: none !important; }
     }
+    .dq-mark { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; background: linear-gradient(135deg, #f97316, #eab308); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(249,115,22,0.35); }
+    .dq-credit { font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .dq-credit strong { color: var(--gold); }
+    @media print {
+      .dq-credit { font-size: 0.68rem !important; color: #475569 !important; border-top-color: #cbd5e1 !important; padding-top: 5px !important; }
+      .dq-credit strong { color: #b45309 !important; }
+      html.print-dark .dq-credit { color: #cbd5e1 !important; border-top-color: #262c3a !important; }
+      html.print-dark .dq-credit strong { color: #facc15 !important; }
+    }
+    @media print {
+      .slide[data-page="5"] > * + *, .slide[data-page="6"] > * + *, .slide[data-page="7"] > * + *, .slide[data-page="8"] > * + * { margin-top: 5px !important; }
+      .slide[data-page="6"] .dense-tbl tbody td, .slide[data-page="7"] .dense-tbl tbody td, .slide[data-page="8"] .dense-tbl tbody td { padding: 2.2px 5px !important; }
+      .slide[data-page="5"] .dq-credit, .slide[data-page="6"] .dq-credit, .slide[data-page="7"] .dq-credit, .slide[data-page="8"] .dq-credit { padding-top: 4px !important; margin-top: 4px !important; }
+    }
+    @media print {
+      .slide[data-page="8"] { padding: 8px 14px !important; }
+      .slide[data-page="8"] > * + * { margin-top: 5px !important; }
+      .slide[data-page="8"] .grid-2 { gap: 7px !important; }
+      .slide[data-page="8"] .dense-panel { padding: 5px 8px !important; gap: 3px !important; }
+      .slide[data-page="8"] .q-tbl { font-size: 7.9px !important; }
+      .slide[data-page="8"] .q-tbl thead th { font-size: 6.9px !important; padding: 2.5px 4px !important; }
+      .slide[data-page="8"] .q-tbl tbody td { padding: 1.8px 4px !important; line-height: 1.12 !important; }
+      .slide[data-page="8"] .q-tbl tbody td.num { font-size: 7.7px !important; }
+      .slide[data-page="8"] .panel.highlight { padding: 5px 10px !important; }
+      .slide[data-page="8"] .panel.highlight div { font-size: 8.4px !important; }
+    }
+    .accent-saffron .dense-tbl thead th { color: #facc15 !important; }
+    .accent-blue .dense-tbl thead th { color: #93c5fd !important; }
+    @media print {
+      .accent-saffron .dense-tbl thead th { background: #1e293b !important; color: #facc15 !important; }
+      .accent-blue .dense-tbl thead th { background: #1e293b !important; color: #93c5fd !important; }
+    }
+
+
+
+
 
   </style>
 </head>
@@ -871,10 +909,15 @@
     <!-- Top Bar -->
     <header class="topbar no-print">
       <div class="brand">
-        <div class="brand-bar"></div>
+        <div class="dq-mark" aria-label="DaAI Quantive Logo">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="7" stroke="#000" stroke-width="2.4"/>
+            <text x="18" y="23.5" text-anchor="middle" fill="#000000" font-size="15" font-weight="900" font-family="Segoe UI, Arial, sans-serif">DQ</text>
+          </svg>
+        </div>
         <div>
-          <div class="brand-kicker">Rakshak Pratishthan • Satara District</div>
-          <div class="brand-title">Satara–Japan Talent &amp; Trade Corridor</div>
+          <div class="brand-kicker">DaAI Quantive Research Report — Japan • For Rakshak Pratishthan, Satara</div>
+          <div class="brand-title">India–Japan Trade Corridor [INJA-TC]</div>
         </div>
       </div>
 
@@ -900,26 +943,20 @@
       </div>
     </header>
 
-    <div class="meta-row no-print">
-      <span id="counter"><strong>Slide 1 / 8</strong> — Executive Dashboard</span>
-      <span>Laptop 2m View (<strong id="fontReadout">18px</strong>) • Use <strong>← / →</strong> keys • Est. FX: <strong>¥1 ≈ ₹0.57 INR</strong></span>
-    </div>
-
-    <!-- ==================== SLIDE 1: EXECUTIVE DASHBOARD ==================== -->
+<!-- ==================== SLIDE 1: EXECUTIVE DASHBOARD ==================== -->
     <section class="slide" data-page="1">
       <div class="slide-head">
         <div>
           <span class="pill">Slide 1 / 8 • Executive Dashboard</span>
           <h2 class="slide-title">Satara–Japan Youth Jobs &amp; Trade Blueprint</h2>
-          <p class="slide-sub">
-            A corporate-ready model linking Satara's rural &amp; semi-urban youth to Japan's <strong>SSW semi-skilled</strong> &amp; <strong>IT shortages</strong> plus bilateral MSME physical trade — built on a 3–6 month Japanese bootcamp.
-          </p>
+          <p class="slide-sub">Connecting Satara youth to Japan's jobs and trade via 3–6 month training.</p>
         </div>
         <div class="exec-badge">
           <div class="label">Presented To</div>
           <div class="name">Mr. Sushil Dada Mozar</div>
           <div class="org">Founder &amp; State President</div>
           <div class="loc">Rakshak Pratishthan • Wai / Satara • Dec 2026</div>
+          <div class="loc" style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(249,115,22,0.35); color:#fde047; font-weight:800;">Prepared by Mandar Shendge • DaAI Quantive</div>
         </div>
       </div>
 
@@ -1051,6 +1088,8 @@
           <button class="btn primary no-print" data-goto="2" style="padding:10px 18px; font-size:0.85rem;">View Non-IT Jobs →</button>
         </div>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 2: NON-IT SSW ==================== -->
@@ -1059,9 +1098,7 @@
         <div>
           <span class="pill">Slide 2 / 8 • Non-IT &amp; Semi-Skilled Jobs</span>
           <h2 class="slide-title">SSW Sectors — Monthly Pay Range (¥K Gross)</h2>
-          <p class="slide-sub">
-            Under Japan's <strong>Equal Pay Rule</strong>, foreign workers must earn equal to or more than Japanese staff. Typical net take-home after ~15–20% deductions: <strong>¥145K–¥280K/mo</strong>.
-          </p>
+          <p class="slide-sub">Equal Pay Rule applies; net SSW take-home averages <strong>¥145K–¥280K/month</strong> after deductions.</p>
         </div>
         <div class="filter-row no-print" id="sectorFilters">
           <button class="btn active" data-filter="all">All Sectors</button>
@@ -1188,6 +1225,8 @@
         <span class="chip">Logistics / Warehousing</span>
         <span class="chip">Recycling / Linen</span>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 3: IT & PORTALS ==================== -->
@@ -1196,9 +1235,7 @@
         <div>
           <span class="pill blue">Slide 3 / 8 • IT Careers &amp; Portal Playbook</span>
           <h2 class="slide-title">IT &amp; Engineering Salaries + Live Job Portals</h2>
-          <p class="slide-sub">
-            White-collar visas (<strong>Engineer / Humanities</strong> &amp; <strong>HSP</strong>) grant family visas from day one, recognize India's <strong>DOEACC/NIELIT (A/B/C)</strong>, and fast-track PR in 1–3 years.
-          </p>
+          <p class="slide-sub">White-collar IT visas include family day one and fast-track PR in <strong>1–3 years</strong>.</p>
         </div>
       </div>
 
@@ -1333,6 +1370,8 @@
           </tbody>
         </table>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 4: TRAINING MODEL ==================== -->
@@ -1341,9 +1380,7 @@
         <div>
           <span class="pill">Slide 4 / 8 • Satara 3–6 Month Training Model</span>
           <h2 class="slide-title">Intensive Japanese Bootcamp — Cumulative Hours Curve</h2>
-          <p class="slide-sub">
-            <strong>Realism Check:</strong> N5 (~180 hrs, 2–3 mos) works for 2027 <em>Ikusei Shuro</em> entry — <strong>not</strong> standalone SSW. Reaching <strong>N4 / JFT-Basic (~380–500 hrs)</strong> takes <strong>4–6 months full-time</strong> (5–6 hrs/day, Mon–Fri).
-          </p>
+          <p class="slide-sub">N5 takes 2–3 months; SSW-ready <strong>N4 / JFT-Basic</strong> requires <strong>4–6 months</strong> full-time study.</p>
         </div>
       </div>
 
@@ -1443,6 +1480,8 @@
           </ul>
         </div>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 5: TRADE & 90-DAY PLAN ==================== -->
@@ -1451,9 +1490,7 @@
         <div>
           <span class="pill gold">Slide 5 / 8 • Micro-Trade &amp; 90-Day Action Plan</span>
           <h2 class="slide-title">Satara–Japan Physical Goods Trade &amp; Pilot Launch</h2>
-          <p class="slide-sub">
-            Leverage <strong>India–Japan CEPA</strong> preferential/zero customs duty (Certificate of Origin) so local FPOs, artisans &amp; MIDC units build cross-border businesses without relocating.
-          </p>
+          <p class="slide-sub">Use <strong>India–Japan CEPA</strong> duty benefits for Satara micro-exports and Japanese tech imports.</p>
         </div>
       </div>
 
@@ -1548,6 +1585,8 @@
         <span>Sources: Japan ISA / MHLW / METI, TokyoDev, Japan Dev, CareerCross, Jobs in Japan, YOLO JAPAN, India–Japan CEPA / JETRO / APEDA (Dec 2026).</span>
         <span>Approx. FX: ¥1 ≈ ₹0.57 INR • Confirm live MoC &amp; test updates before enrolling.</span>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 6: 2-DIGIT TOP 20 VOLUME ==================== -->
@@ -1556,9 +1595,7 @@
         <div>
           <span class="pill blue">Slide 6 / 8 • 2-Digit Trade Volume (FY 2024–25 vs 2025–26)</span>
           <h2 class="slide-title" style="font-size:1.65rem;">Top 20 Imports &amp; Exports by Volume — 2-Digit HS (₹ Crore)</h2>
-          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
-            Indian perspective: <strong>Import = Japan → India</strong> (<strong>₹1,89,338 Cr</strong>, +18.39%) &nbsp;|&nbsp; <strong>Export = India → Japan</strong> (<strong>₹53,438 Cr</strong>, +1.00%) &nbsp;|&nbsp; Bilateral Total: <strong>₹2,42,776 Cr</strong> (+14.07%) &nbsp;|&nbsp; Ratio: <strong>3.54× Import:Export</strong>
-          </p>
+          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">Bilateral trade hit <strong>₹2,42,776 Cr (+14.1%)</strong>; Imports are <strong>3.54×</strong> Exports.</p>
         </div>
       </div>
 
@@ -2002,6 +2039,8 @@
         <span>Source: DGCI&amp;S / TradeStat EIDB (tradestat.commerce.gov.in), pulled 26 Dec 2026 • Values in ₹ Crore • Aggregated from all 5,526 Import &amp; 5,719 Export 8-digit records.</span>
         <span>Deficit: −₹1,35,900 Cr (FY 2025–26 vs −₹1,07,015 Cr FY 2024–25).</span>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- ==================== SLIDE 7: 8-DIGIT TOP 20 VOLUME ==================== -->
@@ -2010,9 +2049,7 @@
         <div>
           <span class="pill">Slide 7 / 8 • 8-Digit Exact SKU Volume (FY 2024–25 vs 2025–26)</span>
           <h2 class="slide-title" style="font-size:1.65rem;">Top 20 Imports &amp; Exports — Exact 8-Digit HS Codes (₹ Crore)</h2>
-          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
-            Precision product view across <strong>5,526 Import SKUs</strong> &amp; <strong>5,719 Export SKUs</strong>. <em>Click any row (in browser) for the full official DGCI&amp;S description.</em>
-          </p>
+          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">Top 20 exact 8-digit SKUs across <strong>5,526 Import</strong> and <strong>5,719 Export</strong> items.</p>
         </div>
       </div>
 
@@ -2456,460 +2493,486 @@
         <span>Key insight: Smartphones (85171300) fell −88.6% (₹4,400 → ₹501 Cr), driving most of Export HS 85's drop; Copper Cathodes (74031100) &amp; Gear Boxes (87084000) surged +32.7% &amp; +48.2%.</span>
         <span>NEW = ₹0.00 Cr in FY 2024–25 (e.g. Fine Silver 71069221: ₹1,405 Cr).</span>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
-    <!-- ==================== SLIDE 8: TOP 20 GROWTH % INSIDE TOP 100 ==================== -->
+    <!-- ==================== SLIDE 8: 4-QUADRANT HIGH-VOLUME POSITIVE GROWTH ==================== -->
     <section class="slide hidden" data-page="8">
-      <div class="slide-head" style="padding-bottom:10px;">
+      <div class="slide-head" style="padding-bottom:8px;">
         <div>
-          <span class="pill gold">Slide 8 / 8 • High-Volume Growth Filter (Top 100 → Top 20 YoY %)</span>
-          <h2 class="slide-title" style="font-size:1.65rem;">Fastest YoY Growers <em>Inside</em> the Top 100 by Volume (8-Digit HS)</h2>
-          <p class="slide-sub" style="font-size:0.84rem; margin-top:3px;">
-            Tiny-base spikes eliminated! Only items ranked <strong>#1–#100 by FY 2025–26 ₹ Cr</strong> are included (Imports ≥ <strong>₹331.67 Cr</strong> [62.6% share] · Exports ≥ <strong>₹84.49 Cr</strong> [67.8% share]), sorted highest YoY % downward.
-          </p>
+          <span class="pill gold">Slide 8 / 8 • Volume-Protected Positive Growth (8-Digit HS)</span>
+          <h2 class="slide-title" style="font-size:1.55rem;">Top 10 Positive YoY Growers — Mega-Volume &amp; ≥ ₹200 Cr Tiers</h2>
+          <p class="slide-sub" style="font-size:0.82rem; margin-top:2px;">Positive YoY growth only — zero negative trends, zero low-volume spikes.</p>
         </div>
       </div>
 
-      <div class="grid-2" style="gap:14px;">
-        <div class="panel accent-teal dense-panel">
-          <div class="panel-title green">
-            <span>Top 20 Growing Imports (Japan → India)</span>
-            <span class="chip">Pool: Top 100 (≥ ₹331.7 Cr)</span>
+      <div class="grid-2" style="gap:10px;">
+        <!-- Q1: Top 10 Growers Inside Top 20 Imports -->
+        <div class="panel accent-saffron dense-panel">
+          <div class="panel-title">
+            <span>1. Imports (Japan → India) • Inside Top 20 Volume</span>
+            <span class="chip">All ≥ ₹1,342 Cr</span>
           </div>
           <div class="table-wrap">
-            <table class="dense-tbl">
-              <thead>
-                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26</th><th class="r">YoY % (log bar)</th></tr>
-              </thead>
-              <tbody>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85075000" data-short="NiMH Rechargeable Batteries" data-full="NICKEL-METAL HYDRIDE" data-y24="12.67" data-y25="518.77" data-diff="+506.10" data-g="+3993.29%">
+            <table class="dense-tbl q-tbl">
+              <thead><tr><th>#</th><th>8-Digit HS · Product</th><th class="r">24–25</th><th class="r">25–26</th><th class="r">YoY %</th></tr></thead>
+              <tbody>      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74081190" data-short="Copper Wire (&gt;6mm dia.)" data-full="OTHR COPPR WIRE WTH MAX CRS-SEC DIAMTR&gt;6MM" data-y24="480.17" data-y25="1,341.70" data-diff="+861.53" data-g="+179.42%">
         <td class="c-rank">1</td>
-        <td><span class="hs-code">85075000</span> NiMH Rechargeable Batteries</td>
-        <td class="num">12.67</td>
-        <td class="num">518.77</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:100%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+3,993%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84772000" data-short="Rubber/Plastics Extruders" data-full="EXTRUDERS" data-y24="41.18" data-y25="542.31" data-diff="+501.13" data-g="+1216.93%">
-        <td class="c-rank">2</td>
-        <td><span class="hs-code">84772000</span> Rubber/Plastics Extruders</td>
-        <td class="num">41.18</td>
-        <td class="num">542.31</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:86%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+1,217%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87033391" data-short="Diesel Cars (&gt;2500 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;2500 CC WTH CMPRSN IGNTN" data-y24="74.75" data-y25="534.48" data-diff="+459.73" data-g="+615.06%">
-        <td class="c-rank">3</td>
-        <td><span class="hs-code">87033391</span> Diesel Cars (&gt;2500 cc)</td>
-        <td class="num">74.75</td>
-        <td class="num">534.48</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:78%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+615.1%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87034030" data-short="Hybrid Motor Cars" data-full="MOTOR CARS" data-y24="216.14" data-y25="1,092.79" data-diff="+876.65" data-g="+405.59%">
-        <td class="c-rank">4</td>
-        <td><span class="hs-code">87034030</span> Hybrid Motor Cars</td>
-        <td class="num">216.14</td>
-        <td class="num">1,092.79</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:73%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+405.6%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72254019" data-short="Alloy Steel Flat (&gt;4.75mm)" data-full="OTHER QULTY OF THCKNS&gt;4.75 MM" data-y24="85.78" data-y25="422.35" data-diff="+336.57" data-g="+392.36%">
-        <td class="c-rank">5</td>
-        <td><span class="hs-code">72254019</span> Alloy Steel Flat (&gt;4.75mm)</td>
-        <td class="num">85.78</td>
-        <td class="num">422.35</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:72%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+392.4%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84439952" data-short="Printer Cartridges / Toners" data-full="CARTRIDGES OR TONERS, WITHOUT PRINT HEAD ASSEMBLY" data-y24="118.36" data-y25="489.96" data-diff="+371.60" data-g="+313.95%">
-        <td class="c-rank">6</td>
-        <td><span class="hs-code">84439952</span> Printer Cartridges / Toners</td>
-        <td class="num">118.36</td>
-        <td class="num">489.96</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:70%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+314.0%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="25030010" data-short="Refinery-Recovered Sulphur" data-full="SULPHUR RECOVERED AS BY-PRODUCT IN REFINING OF CRUDE OIL" data-y24="88.51" data-y25="364.09" data-diff="+275.58" data-g="+311.35%">
-        <td class="c-rank">7</td>
-        <td><span class="hs-code">25030010</span> Refinery-Recovered Sulphur</td>
-        <td class="num">88.51</td>
-        <td class="num">364.09</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:70%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+311.4%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72251920" data-short="CR Non-GO Silicon Steel" data-full="FLT-RLD PRDCTS OF SILICON ELCTRCL STEEL OTHR THAN GRAIN ORIENTED: COLD ROLLED" data-y24="103.05" data-y25="417.89" data-diff="+314.84" data-g="+305.52%">
-        <td class="c-rank">8</td>
-        <td><span class="hs-code">72251920</span> CR Non-GO Silicon Steel</td>
-        <td class="num">103.05</td>
-        <td class="num">417.89</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:69%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+305.5%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85044090" data-short="Static Converters (Power)" data-full="OTHERS-OF-STATIC CONVERTERS" data-y24="263.96" data-y25="1,001.41" data-diff="+737.45" data-g="+279.38%">
-        <td class="c-rank">9</td>
-        <td><span class="hs-code">85044090</span> Static Converters (Power)</td>
-        <td class="num">263.96</td>
-        <td class="num">1,001.41</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:68%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+279.4%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="38151290" data-short="Precious-Metal Catalysts" data-full="OTHERS-OF-SUPPRTD CATALYSTS WTH PRCUS MTL/ITS CMPNDS" data-y24="135.80" data-y25="390.37" data-diff="+254.57" data-g="+187.46%">
-        <td class="c-rank">10</td>
-        <td><span class="hs-code">38151290</span> Precious-Metal Catalysts</td>
-        <td class="num">135.80</td>
-        <td class="num">390.37</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:64%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+187.5%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74081190" data-short="Copper Wire (&gt;6mm dia.)" data-full="OTHR COPPR WIRE WTH MAX CRS-SEC DIAMTR&gt;6MM" data-y24="480.17" data-y25="1,341.70" data-diff="+861.53" data-g="+179.42%">
-        <td class="c-rank">11</td>
         <td><span class="hs-code">74081190</span> Copper Wire (&gt;6mm dia.)</td>
-        <td class="num">480.17</td>
-        <td class="num">1,341.70</td>
+        <td class="num">480.2</td>
+        <td class="num">1,341.7</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:63%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-bar" style="width:100%; background:rgba(249,115,22,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+179.4%</span>
         </td>
       </tr>
       <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28439019" data-short="Other Precious Metal Comp." data-full="OTHER COMPOUNDS" data-y24="743.75" data-y25="1,919.57" data-diff="+1175.82" data-g="+158.09%">
-        <td class="c-rank">12</td>
+        <td class="c-rank">2</td>
         <td><span class="hs-code">28439019</span> Other Precious Metal Comp.</td>
-        <td class="num">743.75</td>
-        <td class="num">1,919.57</td>
+        <td class="num">743.8</td>
+        <td class="num">1,919.6</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:62%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-bar" style="width:98%; background:rgba(249,115,22,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+158.1%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="70022090" data-short="Other Glass Rods" data-full="OTHR GLS RODS" data-y24="260.81" data-y25="642.91" data-diff="+382.10" data-g="+146.50%">
-        <td class="c-rank">13</td>
-        <td><span class="hs-code">70022090</span> Other Glass Rods</td>
-        <td class="num">260.81</td>
-        <td class="num">642.91</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:61%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+146.5%</span>
-        </td>
-      </tr>
       <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="89080000" data-short="Vessels for Breaking Up" data-full="VSSLS AND OTHR FLOATNG STRCTRS FR BREAKNG UP" data-y24="944.56" data-y25="2,223.32" data-diff="+1278.76" data-g="+135.38%">
-        <td class="c-rank">14</td>
+        <td class="c-rank">3</td>
         <td><span class="hs-code">89080000</span> Vessels for Breaking Up</td>
-        <td class="num">944.56</td>
-        <td class="num">2,223.32</td>
+        <td class="num">944.6</td>
+        <td class="num">2,223.3</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:60%; background:rgba(74,222,128,0.26);"></span>
+          <span class="val-bar" style="width:95%; background:rgba(249,115,22,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+135.4%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="40118000" data-short="Constr./Mining Tyres" data-full="OF A KIND USED ON CONSTRUCTION, MINING OR INDUSTRIAL HANDLING VEHICLES AND MACHINES" data-y24="161.62" data-y25="360.55" data-diff="+198.93" data-g="+123.08%">
-        <td class="c-rank">15</td>
-        <td><span class="hs-code">40118000</span> Constr./Mining Tyres</td>
-        <td class="num">161.62</td>
-        <td class="num">360.55</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84798999" data-short="Specialized Industrial Machines" data-full="OTHERS-OF-OTHR MCHN ANDMCHNCL APPLNCS OF HDG 8479" data-y24="1,471.81" data-y25="2,456.59" data-diff="+984.78" data-g="+66.91%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">84798999</span> Specialized Industrial Machines</td>
+        <td class="num">1,471.8</td>
+        <td class="num">2,456.6</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:59%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+123.1%</span>
+          <span class="val-bar" style="width:83%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+66.9%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="169.09" data-y25="362.49" data-diff="+193.40" data-g="+114.37%">
-        <td class="c-rank">16</td>
-        <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
-        <td class="num">169.09</td>
-        <td class="num">362.49</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87089900" data-short="Other Vehicle Parts &amp; Acc." data-full="OTR PRTSANDACCSSRS OF VHCLS OF HDG 8701-8705" data-y24="1,286.20" data-y25="2,113.28" data-diff="+827.08" data-g="+64.30%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">87089900</span> Other Vehicle Parts &amp; Acc.</td>
+        <td class="num">1,286.2</td>
+        <td class="num">2,113.3</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+114.4%</span>
+          <span class="val-bar" style="width:82%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+64.3%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="90328990" data-short="Auto Control Instruments" data-full="OTHR ATMTC RGLTNG/CNTRLNG INSTRMNTSANDAPPRTS" data-y24="433.16" data-y25="915.34" data-diff="+482.18" data-g="+111.32%">
-        <td class="c-rank">17</td>
-        <td><span class="hs-code">90328990</span> Auto Control Instruments</td>
-        <td class="num">433.16</td>
-        <td class="num">915.34</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87084000" data-short="Gear Boxes (Vehicles)" data-full="GEAR BOXES" data-y24="5,085.58" data-y25="7,535.09" data-diff="+2449.51" data-g="+48.17%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">87084000</span> Gear Boxes (Vehicles)</td>
+        <td class="num">5,085.6</td>
+        <td class="num">7,535.1</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+111.3%</span>
+          <span class="val-bar" style="width:78%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+48.2%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87083000" data-short="Mounted Brake Linings" data-full="MOUNTED BRAKE LININGS" data-y24="338.89" data-y25="709.72" data-diff="+370.83" data-g="+109.42%">
-        <td class="c-rank">18</td>
-        <td><span class="hs-code">87083000</span> Mounted Brake Linings</td>
-        <td class="num">338.89</td>
-        <td class="num">709.72</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="28439012" data-short="Pt / Rh / Pd Noble Metal Sol." data-full="NOBLE METAL SOLUTIONS OF PLATINUM,RHODIUM AND PALLADIUM" data-y24="7,985.59" data-y25="11,357.46" data-diff="+3371.87" data-g="+42.22%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">28439012</span> Pt / Rh / Pd Noble Metal Sol.</td>
+        <td class="num">7,985.6</td>
+        <td class="num">11,357.5</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:58%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+109.4%</span>
+          <span class="val-bar" style="width:75%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+42.2%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="27131290" data-short="Calcined Petroleum Coke" data-full="OTHERS-OF-PETROLEUM COKE CALCINED" data-y24="218.68" data-y25="452.57" data-diff="+233.89" data-g="+106.96%">
-        <td class="c-rank">19</td>
-        <td><span class="hs-code">27131290</span> Calcined Petroleum Coke</td>
-        <td class="num">218.68</td>
-        <td class="num">452.57</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85412900" data-short="Other Transistors (Non-Photo)" data-full="OTHER TRANSISTOR,OTHER THAN PHOTOSENSITIVE TRANSISTORS" data-y24="1,009.15" data-y25="1,351.64" data-diff="+342.49" data-g="+33.94%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">85412900</span> Other Transistors (Non-Photo)</td>
+        <td class="num">1,009.2</td>
+        <td class="num">1,351.6</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:57%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+107.0%</span>
+          <span class="val-bar" style="width:72%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+33.9%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85258900" data-short="Digital/Video Cameras" data-full="Television cameras, digital cameras and vidcamera recorders others" data-y24="420.96" data-y25="798.89" data-diff="+377.93" data-g="+89.78%">
-        <td class="c-rank">20</td>
-        <td><span class="hs-code">85258900</span> Digital/Video Cameras</td>
-        <td class="num">420.96</td>
-        <td class="num">798.89</td>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="74031100" data-short="Refined Copper Cathodes" data-full="CATHODS AND SECTNS OF CATHODS OF REFIND COP" data-y24="14,017.32" data-y25="18,596.40" data-diff="+4579.08" data-g="+32.67%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">74031100</span> Refined Copper Cathodes</td>
+        <td class="num">14,017.3</td>
+        <td class="num">18,596.4</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:56%; background:rgba(74,222,128,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+89.8%</span>
+          <span class="val-bar" style="width:72%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+32.7%</span>
         </td>
       </tr>
-
-              </tbody>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84571010" data-short="Horizontal Machining Centres" data-full="MACHINING CENTRES HORIZONTAL" data-y24="1,151.05" data-y25="1,507.51" data-diff="+356.46" data-g="+30.97%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">84571010</span> Horizontal Machining Centres</td>
+        <td class="num">1,151.1</td>
+        <td class="num">1,507.5</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:71%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+31.0%</span>
+        </td>
+      </tr>
+</tbody>
             </table>
           </div>
         </div>
 
+        <!-- Q2: Top 10 Growers Inside Top 20 Exports -->
         <div class="panel accent-blue dense-panel">
-          <div class="panel-title teal">
-            <span>Top 20 Growing Exports (India → Japan)</span>
-            <span class="chip">Pool: Top 100 (≥ ₹84.5 Cr)</span>
+          <div class="panel-title blue">
+            <span>2. Exports (India → Japan) • Inside Top 20 Volume</span>
+            <span class="chip">All ≥ ₹387 Cr</span>
           </div>
           <div class="table-wrap">
-            <table class="dense-tbl">
-              <thead>
-                <tr><th>#</th><th>8-Digit HS · Product</th><th class="r">2024–25</th><th class="r">2025–26</th><th class="r">YoY % (log bar)</th></tr>
-              </thead>
-              <tbody>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85256000" data-short="Radio/Comm. Transceivers" data-full="TRANSMISSION APPARATUS INCORPORATING RECEPTION APPARATUS" data-y24="0.13" data-y25="465.02" data-diff="+464.89" data-g="+371062.69%">
+            <table class="dense-tbl q-tbl">
+              <thead><tr><th>#</th><th>8-Digit HS · Product</th><th class="r">24–25</th><th class="r">25–26</th><th class="r">YoY %</th></tr></thead>
+              <tbody>      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85256000" data-short="Radio/Comm. Transceivers" data-full="TRANSMISSION APPARATUS INCORPORATING RECEPTION APPARATUS" data-y24="0.13" data-y25="465.02" data-diff="+464.89" data-g="+371,062.69%">
         <td class="c-rank">1</td>
         <td><span class="hs-code">85256000</span> Radio/Comm. Transceivers</td>
-        <td class="num">0.13</td>
-        <td class="num">465.02</td>
+        <td class="num">0.1</td>
+        <td class="num">465.0</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:100%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:100%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+371,063%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="38089350" data-short="Weedicides / Herbicides" data-full="WEEDICIDES AND WEED KILLING AGENTS" data-y24="8.49" data-y25="116.80" data-diff="+108.31" data-g="+1276.23%">
-        <td class="c-rank">2</td>
-        <td><span class="hs-code">38089350</span> Weedicides / Herbicides</td>
-        <td class="num">8.49</td>
-        <td class="num">116.80</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:56%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+1,276%</span>
-        </td>
-      </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="54.18" data-y25="386.77" data-diff="+332.59" data-g="+613.88%">
-        <td class="c-rank">3</td>
+        <td class="c-rank">2</td>
         <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
-        <td class="num">54.18</td>
-        <td class="num">386.77</td>
+        <td class="num">54.2</td>
+        <td class="num">386.8</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:50%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:50%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+613.9%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="61071100" data-short="Cotton Underpants &amp; Briefs" data-full="UNDERPANTS AND BRIEFS OF COTTON" data-y24="32.50" data-y25="132.85" data-diff="+100.35" data-g="+308.76%">
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061740" data-short="Black Tiger Shrimp" data-full="BLACK TIGER SHRIMP (PENAEUS MONODON)" data-y24="397.66" data-y25="607.59" data-diff="+209.93" data-g="+52.79%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">03061740</span> Black Tiger Shrimp</td>
+        <td class="num">397.7</td>
+        <td class="num">607.6</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:32%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+52.8%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="28230090" data-short="Other Titanium Oxides" data-full="OTHER TITANIUM OXIDES" data-y24="290.98" data-y25="418.39" data-diff="+127.41" data-g="+43.79%">
         <td class="c-rank">4</td>
-        <td><span class="hs-code">61071100</span> Cotton Underpants &amp; Briefs</td>
-        <td class="num">32.50</td>
-        <td class="num">132.85</td>
+        <td><span class="hs-code">28230090</span> Other Titanium Oxides</td>
+        <td class="num">291.0</td>
+        <td class="num">418.4</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:45%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+308.8%</span>
+          <span class="val-bar" style="width:31%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+43.8%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="76012090" data-short="Other Aluminium Alloys" data-full="OTHER ALUMINIUM ALLOYS" data-y24="22.59" data-y25="90.47" data-diff="+67.88" data-g="+300.42%">
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29339990" data-short="Heterocyclic Compounds" data-full="OTHERS-OF-OTHER HETERDCYCLIC CMPNDS WITH NITROGEN HETRO ATOM (S) ONLY" data-y24="308.33" data-y25="411.23" data-diff="+102.90" data-g="+33.38%">
         <td class="c-rank">5</td>
-        <td><span class="hs-code">76012090</span> Other Aluminium Alloys</td>
-        <td class="num">22.59</td>
-        <td class="num">90.47</td>
+        <td><span class="hs-code">29339990</span> Heterocyclic Compounds</td>
+        <td class="num">308.3</td>
+        <td class="num">411.2</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:45%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+300.4%</span>
+          <span class="val-bar" style="width:29%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+33.4%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="84133010" data-short="Diesel Fuel Inject. Pumps" data-full="INJECTION PUMPS FOR DIESEL ENGINES" data-y24="39.93" data-y25="126.15" data-diff="+86.22" data-g="+215.97%">
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="76012010" data-short="Aluminium Ingots (Alloyed)" data-full="ALUMINIUM INGOTS -ALLOYED" data-y24="596.59" data-y25="787.59" data-diff="+191.00" data-g="+32.02%">
         <td class="c-rank">6</td>
-        <td><span class="hs-code">84133010</span> Diesel Fuel Inject. Pumps</td>
-        <td class="num">39.93</td>
-        <td class="num">126.15</td>
+        <td><span class="hs-code">76012010</span> Aluminium Ingots (Alloyed)</td>
+        <td class="num">596.6</td>
+        <td class="num">787.6</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:42%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+216.0%</span>
+          <span class="val-bar" style="width:29%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+32.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="30049099" data-short="Retail Medicines (NES)" data-full="OTHER MEDCNE PUT UP FOR RETAIL SALE N.E.S" data-y24="319.09" data-y25="421.09" data-diff="+102.00" data-g="+31.96%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">30049099</span> Retail Medicines (NES)</td>
+        <td class="num">319.1</td>
+        <td class="num">421.1</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:29%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+32.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="84111200" data-short="Turbo-Jets (&gt;25 kN)" data-full="TURBO-JETS OF A THRUST&gt;25 KN" data-y24="2,343.29" data-y25="2,988.43" data-diff="+645.14" data-g="+27.53%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">84111200</span> Turbo-Jets (&gt;25 kN)</td>
+        <td class="num">2,343.3</td>
+        <td class="num">2,988.4</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:28%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+27.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061720" data-short="Vannamei Shrimp" data-full="VANNAMEI SHRIMP (LITOPENAEUS VANNAMEI)" data-y24="1,267.06" data-y25="1,526.94" data-diff="+259.88" data-g="+20.51%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">03061720</span> Vannamei Shrimp</td>
+        <td class="num">1,267.1</td>
+        <td class="num">1,526.9</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:27%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+20.5%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="72023000" data-short="Ferro-Silico-Manganese" data-full="FERRO-SILICO-MANGANESE" data-y24="907.91" data-y25="1,091.59" data-diff="+183.68" data-g="+20.23%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">72023000</span> Ferro-Silico-Manganese</td>
+        <td class="num">907.9</td>
+        <td class="num">1,091.6</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:27%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+20.2%</span>
+        </td>
+      </tr>
+</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Q3: Top 10 Growers >= 200 Cr Imports -->
+        <div class="panel accent-saffron dense-panel">
+          <div class="panel-title">
+            <span>3. Imports (Japan → India) • Volume ≥ ₹200 Cr</span>
+            <span class="chip">Top 10 of 140</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl q-tbl">
+              <thead><tr><th>#</th><th>8-Digit HS · Product</th><th class="r">24–25</th><th class="r">25–26</th><th class="r">YoY %</th></tr></thead>
+              <tbody>      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84314390" data-short="Boring/Sinking Machine Parts" data-full="PRTS OF BORNG/SNKNG MCHNRY,NOT SLF-PRPLD" data-y24="6.62" data-y25="272.65" data-diff="+266.03" data-g="+4,017.31%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">84314390</span> Boring/Sinking Machine Parts</td>
+        <td class="num">6.6</td>
+        <td class="num">272.7</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+4,017%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="85075000" data-short="NiMH Rechargeable Batteries" data-full="NICKEL-METAL HYDRIDE" data-y24="12.67" data-y25="518.77" data-diff="+506.10" data-g="+3,993.29%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">85075000</span> NiMH Rechargeable Batteries</td>
+        <td class="num">12.7</td>
+        <td class="num">518.8</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+3,993%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84772000" data-short="Rubber/Plastics Extruders" data-full="EXTRUDERS" data-y24="41.18" data-y25="542.31" data-diff="+501.13" data-g="+1,216.93%">
+        <td class="c-rank">3</td>
+        <td><span class="hs-code">84772000</span> Rubber/Plastics Extruders</td>
+        <td class="num">41.2</td>
+        <td class="num">542.3</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:86%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+1,217%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87033391" data-short="Diesel Cars (&gt;2500 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;2500 CC WTH CMPRSN IGNTN" data-y24="74.75" data-y25="534.48" data-diff="+459.73" data-g="+615.06%">
+        <td class="c-rank">4</td>
+        <td><span class="hs-code">87033391</span> Diesel Cars (&gt;2500 cc)</td>
+        <td class="num">74.8</td>
+        <td class="num">534.5</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:78%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+615.1%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="76020010" data-short="ALUMINIUM SCRAP COVERD B.." data-full="ALUMINIUM SCRAP COVERD BY ISRI CODE TABLETTABLOID,TABOO,TAINT/TABOR,TAKE, TALAP, TALCRED,TALDACK,TALDON,TA" data-y24="54.54" data-y25="290.57" data-diff="+236.03" data-g="+432.74%">
+        <td class="c-rank">5</td>
+        <td><span class="hs-code">76020010</span> ALUMINIUM SCRAP COVERD B..</td>
+        <td class="num">54.5</td>
+        <td class="num">290.6</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:73%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+432.7%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="87034030" data-short="Hybrid Motor Cars" data-full="MOTOR CARS" data-y24="216.14" data-y25="1,092.79" data-diff="+876.65" data-g="+405.59%">
+        <td class="c-rank">6</td>
+        <td><span class="hs-code">87034030</span> Hybrid Motor Cars</td>
+        <td class="num">216.1</td>
+        <td class="num">1,092.8</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:73%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+405.6%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="72254019" data-short="Alloy Steel Flat (&gt;4.75mm)" data-full="OTHER QULTY OF THCKNS&gt;4.75 MM" data-y24="85.78" data-y25="422.35" data-diff="+336.57" data-g="+392.36%">
+        <td class="c-rank">7</td>
+        <td><span class="hs-code">72254019</span> Alloy Steel Flat (&gt;4.75mm)</td>
+        <td class="num">85.8</td>
+        <td class="num">422.4</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:72%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+392.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="84439952" data-short="Printer Cartridges / Toners" data-full="CARTRIDGES OR TONERS, WITHOUT PRINT HEAD ASSEMBLY" data-y24="118.36" data-y25="489.96" data-diff="+371.60" data-g="+313.95%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">84439952</span> Printer Cartridges / Toners</td>
+        <td class="num">118.4</td>
+        <td class="num">490.0</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:70%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+314.0%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="25030010" data-short="Refinery-Recovered Sulphur" data-full="SULPHUR RECOVERED AS BY-PRODUCT IN REFINING OF CRUDE OIL" data-y24="88.51" data-y25="364.09" data-diff="+275.58" data-g="+311.35%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">25030010</span> Refinery-Recovered Sulphur</td>
+        <td class="num">88.5</td>
+        <td class="num">364.1</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:70%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+311.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="IMPORT (Japan → India)" data-hs="73023000" data-short="SWITCH BLADES,CROSSING F.." data-full="SWITCH BLADES,CROSSING FROGS,POINT RODS AND OTHER CROSSING PIECES" data-y24="59.00" data-y25="239.63" data-diff="+180.63" data-g="+306.12%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">73023000</span> SWITCH BLADES,CROSSING F..</td>
+        <td class="num">59.0</td>
+        <td class="num">239.6</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:69%; background:rgba(249,115,22,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+306.1%</span>
+        </td>
+      </tr>
+</tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Q4: Top 10 Growers >= 200 Cr Exports -->
+        <div class="panel accent-blue dense-panel">
+          <div class="panel-title blue">
+            <span>4. Exports (India → Japan) • Volume ≥ ₹200 Cr</span>
+            <span class="chip">Top 10 of 31</span>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-tbl q-tbl">
+              <thead><tr><th>#</th><th>8-Digit HS · Product</th><th class="r">24–25</th><th class="r">25–26</th><th class="r">YoY %</th></tr></thead>
+              <tbody>      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85256000" data-short="Radio/Comm. Transceivers" data-full="TRANSMISSION APPARATUS INCORPORATING RECEPTION APPARATUS" data-y24="0.13" data-y25="465.02" data-diff="+464.89" data-g="+371,062.69%">
+        <td class="c-rank">1</td>
+        <td><span class="hs-code">85256000</span> Radio/Comm. Transceivers</td>
+        <td class="num">0.1</td>
+        <td class="num">465.0</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:100%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+371,063%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85176290" data-short="Data/Network Comm. Gear" data-full="OTHERS-OF-MACHINES FOR THE RECEPTION, CONVERSION AND TRANSMISSION OR REGENERATION OF VOICE, IMAGES OR OTHER DATA, INCLUDING SW" data-y24="54.18" data-y25="386.77" data-diff="+332.59" data-g="+613.88%">
+        <td class="c-rank">2</td>
+        <td><span class="hs-code">85176290</span> Data/Network Comm. Gear</td>
+        <td class="num">54.2</td>
+        <td class="num">386.8</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:50%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+613.9%</span>
         </td>
       </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87038030" data-short="Electric Motor Cars (EV)" data-full="MOTOR CARS" data-y24="91.65" data-y25="261.80" data-diff="+170.15" data-g="+185.65%">
-        <td class="c-rank">7</td>
+        <td class="c-rank">3</td>
         <td><span class="hs-code">87038030</span> Electric Motor Cars (EV)</td>
-        <td class="num">91.65</td>
-        <td class="num">261.80</td>
+        <td class="num">91.7</td>
+        <td class="num">261.8</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:41%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:41%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+185.7%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="04081100" data-short="Dried Egg Yolks" data-full="EGG YOLKS DRIED" data-y24="34.70" data-y25="88.11" data-diff="+53.41" data-g="+153.94%">
-        <td class="c-rank">8</td>
-        <td><span class="hs-code">04081100</span> Dried Egg Yolks</td>
-        <td class="num">34.70</td>
-        <td class="num">88.11</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:40%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+153.9%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85451100" data-short="Furnace Carbon Electrodes" data-full="ELECTRODES OF A KIND USED FOR FURNACES" data-y24="76.31" data-y25="190.86" data-diff="+114.55" data-g="+150.10%">
-        <td class="c-rank">9</td>
-        <td><span class="hs-code">85451100</span> Furnace Carbon Electrodes</td>
-        <td class="num">76.31</td>
-        <td class="num">190.86</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:40%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+150.1%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29239000" data-short="Quaternary Ammonium Salts" data-full="OTHER QUATERNARY AMMONIUM SALTS AND HYDROXDELECITHINS AND OTHR PHOSPHOAMINOLIPIDS" data-y24="45.83" data-y25="104.22" data-diff="+58.39" data-g="+127.40%">
-        <td class="c-rank">10</td>
-        <td><span class="hs-code">29239000</span> Quaternary Ammonium Salts</td>
-        <td class="num">45.83</td>
-        <td class="num">104.22</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:38%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+127.4%</span>
-        </td>
-      </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="85076000" data-short="Lithium-Ion Batteries" data-full="LITHIUM-ION" data-y24="106.28" data-y25="237.53" data-diff="+131.25" data-g="+123.49%">
-        <td class="c-rank">11</td>
+        <td class="c-rank">4</td>
         <td><span class="hs-code">85076000</span> Lithium-Ion Batteries</td>
-        <td class="num">106.28</td>
-        <td class="num">237.53</td>
+        <td class="num">106.3</td>
+        <td class="num">237.5</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:38%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:38%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+123.5%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87112019" data-short="Scooters (75–250 cc)" data-full="SCOOTERS WTH CYLNDR CPCTY &gt;75 BT&lt;=250 CC" data-y24="56.46" data-y25="111.19" data-diff="+54.73" data-g="+96.94%">
-        <td class="c-rank">12</td>
-        <td><span class="hs-code">87112019</span> Scooters (75–250 cc)</td>
-        <td class="num">56.46</td>
-        <td class="num">111.19</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+96.9%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29061110" data-short="Natural Menthol" data-full="NATURAL MENTHOL" data-y24="43.96" data-y25="84.98" data-diff="+41.02" data-g="+93.29%">
-        <td class="c-rank">13</td>
-        <td><span class="hs-code">29061110</span> Natural Menthol</td>
-        <td class="num">43.96</td>
-        <td class="num">84.98</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+93.3%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="35021100" data-short="Dried Egg Albumin" data-full="DRIED (EGG ALBUMIN )" data-y24="54.32" data-y25="100.15" data-diff="+45.83" data-g="+84.39%">
-        <td class="c-rank">14</td>
-        <td><span class="hs-code">35021100</span> Dried Egg Albumin</td>
-        <td class="num">54.32</td>
-        <td class="num">100.15</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:36%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+84.4%</span>
-        </td>
-      </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87032391" data-short="Petrol Cars (1500–3000 cc)" data-full="MOTOR CAR WTH CYLNDR CPCTY&gt;=1500CC BUT &lt;3000CC WTH SPRK-IGNTN" data-y24="147.19" data-y25="259.22" data-diff="+112.03" data-g="+76.11%">
-        <td class="c-rank">15</td>
+        <td class="c-rank">5</td>
         <td><span class="hs-code">87032391</span> Petrol Cars (1500–3000 cc)</td>
-        <td class="num">147.19</td>
-        <td class="num">259.22</td>
+        <td class="num">147.2</td>
+        <td class="num">259.2</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:35%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:35%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+76.1%</span>
         </td>
       </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="87113020" data-short="Motorcycles (250–500 cc)" data-full="MOTR CYCLS WTH CYLNDR CPCTY &gt;250 BT&lt;=500CC" data-y24="160.55" data-y25="277.02" data-diff="+116.47" data-g="+72.54%">
-        <td class="c-rank">16</td>
+        <td class="c-rank">6</td>
         <td><span class="hs-code">87113020</span> Motorcycles (250–500 cc)</td>
-        <td class="num">160.55</td>
-        <td class="num">277.02</td>
+        <td class="num">160.6</td>
+        <td class="num">277.0</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:34%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:34%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+72.5%</span>
         </td>
       </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="61091000" data-short="Cotton T-Shirts" data-full="T-SHIRTS ETC OF COTTON" data-y24="90.98" data-y25="155.79" data-diff="+64.81" data-g="+71.24%">
-        <td class="c-rank">17</td>
-        <td><span class="hs-code">61091000</span> Cotton T-Shirts</td>
-        <td class="num">90.98</td>
-        <td class="num">155.79</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:34%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+71.2%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="38021000" data-short="Activated Carbon" data-full="ACTIVATED CARBON" data-y24="100.61" data-y25="159.80" data-diff="+59.19" data-g="+58.83%">
-        <td class="c-rank">18</td>
-        <td><span class="hs-code">38021000</span> Activated Carbon</td>
-        <td class="num">100.61</td>
-        <td class="num">159.80</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:33%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+58.8%</span>
-        </td>
-      </tr>
-      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29332990" data-short="Imidazole Compounds" data-full="OTHER COMPNDS CNTNG AN UNFUSED IMIDAZOLE RING (W/N HYDRGNTD ) IN STRUCTURE" data-y24="91.52" data-y25="142.83" data-diff="+51.31" data-g="+56.07%">
-        <td class="c-rank">19</td>
-        <td><span class="hs-code">29332990</span> Imidazole Compounds</td>
-        <td class="num">91.52</td>
-        <td class="num">142.83</td>
-        <td class="num val-bar-cell">
-          <span class="val-bar" style="width:33%; background:rgba(45,212,191,0.26);"></span>
-          <span class="val-txt pos-val" style="font-weight:900;">+56.1%</span>
-        </td>
-      </tr>
       <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="03061740" data-short="Black Tiger Shrimp" data-full="BLACK TIGER SHRIMP (PENAEUS MONODON)" data-y24="397.66" data-y25="607.59" data-diff="+209.93" data-g="+52.79%">
-        <td class="c-rank">20</td>
+        <td class="c-rank">7</td>
         <td><span class="hs-code">03061740</span> Black Tiger Shrimp</td>
-        <td class="num">397.66</td>
-        <td class="num">607.59</td>
+        <td class="num">397.7</td>
+        <td class="num">607.6</td>
         <td class="num val-bar-cell">
-          <span class="val-bar" style="width:32%; background:rgba(45,212,191,0.26);"></span>
+          <span class="val-bar" style="width:32%; background:rgba(59,130,246,0.28);"></span>
           <span class="val-txt pos-val" style="font-weight:900;">+52.8%</span>
         </td>
       </tr>
-
-              </tbody>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="29333990" data-short="*OTHER CMPNDS CNTNG AN U.." data-full="*OTHER CMPNDS CNTNG AN UNFUSED PYRDN RING (W/N HYDRGNTD ) IN STRUCTURE" data-y24="146.29" data-y25="211.30" data-diff="+65.01" data-g="+44.44%">
+        <td class="c-rank">8</td>
+        <td><span class="hs-code">29333990</span> *OTHER CMPNDS CNTNG AN U..</td>
+        <td class="num">146.3</td>
+        <td class="num">211.3</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:31%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+44.4%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="28230090" data-short="Other Titanium Oxides" data-full="OTHER TITANIUM OXIDES" data-y24="290.98" data-y25="418.39" data-diff="+127.41" data-g="+43.79%">
+        <td class="c-rank">9</td>
+        <td><span class="hs-code">28230090</span> Other Titanium Oxides</td>
+        <td class="num">291.0</td>
+        <td class="num">418.4</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:31%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+43.8%</span>
+        </td>
+      </tr>
+      <tr class="sku-row" data-side="EXPORT (India → Japan)" data-hs="23012011" data-short="POWDER FISH MEAL,UNFT FO.." data-full="POWDER FISH MEAL,UNFT FOR HUMAN CONSUMPTION" data-y24="161.24" data-y25="224.29" data-diff="+63.05" data-g="+39.10%">
+        <td class="c-rank">10</td>
+        <td><span class="hs-code">23012011</span> POWDER FISH MEAL,UNFT FO..</td>
+        <td class="num">161.2</td>
+        <td class="num">224.3</td>
+        <td class="num val-bar-cell">
+          <span class="val-bar" style="width:30%; background:rgba(59,130,246,0.28);"></span>
+          <span class="val-txt pos-val" style="font-weight:900;">+39.1%</span>
+        </td>
+      </tr>
+</tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <div class="foot-note">
-        <span>Excluded from % rank (FY24 = ₹0.00 Cr, new in Top 100): <strong>Imports</strong> 71069221 Fine Silver (₹1,405 Cr), 71081210 Gold (₹990 Cr) · <strong>Exports</strong> 27101229 Naphtha (₹385 Cr), 38089362/99 Agro-chem (₹121/114 Cr), 29034200 HFC-32 (₹96 Cr).</span>
-        <span>Log-scaled bars show both +53% and +371K% clearly. Click any row for full description.</span>
+      <!-- Concise Real-Commodity Case Study -->
+      <div class="panel highlight" style="padding:8px 14px; gap:2px;">
+        <div style="font-size:0.8rem; color:var(--text);">
+          <strong style="color:var(--gold);">Case Study — Gear Boxes (HS 87084000):</strong> Japan → India imports surged <strong>+48.2%</strong> to <strong>₹7,535 Cr</strong> (+₹2,450 Cr YoY), highlighting strong OEM demand where Satara MIDC auto-ancillaries can partner with Japanese suppliers or localize precision components.
+        </div>
       </div>
+
+      <div class="dq-credit"><span>India–Japan Trade Corridor <strong>[INJA-TC]</strong></span><span>Prepared by <strong>Mandar Shendge • DaAI Quantive</strong> (daaiquantive.com)</span></div>
     </section>
 
     <!-- SKU Detail Modal (Interactive HTML view) -->
@@ -2994,12 +3057,12 @@
         d.classList.toggle('active', !showAll && Number(d.dataset.goto) === current);
       });
       if (showAll) {
-        counter.innerHTML = '<strong>All 8 Slides</strong> — Scroll or press PDF to print';
+        if (counter) counter.innerHTML = '<strong>All 8 Slides</strong> — Scroll or press PDF to print';
         allBtn.textContent = 'Slides';
         prevBtn.disabled = true;
         nextBtn.disabled = true;
       } else {
-        counter.innerHTML = `<strong>Slide ${current} / ${total}</strong> — ${names[current]}`;
+        if (counter) counter.innerHTML = `<strong>Slide ${current} / ${total}</strong> — ${names[current]}`;
         allBtn.textContent = 'All';
         prevBtn.disabled = current === 1;
         nextBtn.disabled = current === total;
@@ -3056,12 +3119,12 @@
     document.getElementById('fontUp').addEventListener('click', () => {
       basePx = Math.min(24, basePx + 2);
       document.documentElement.style.setProperty('--base', basePx + 'px');
-      fontReadout.textContent = basePx + 'px';
+      if (fontReadout) fontReadout.textContent = basePx + 'px';
     });
     document.getElementById('fontDown').addEventListener('click', () => {
       basePx = Math.max(14, basePx - 2);
       document.documentElement.style.setProperty('--base', basePx + 'px');
-      fontReadout.textContent = basePx + 'px';
+      if (fontReadout) fontReadout.textContent = basePx + 'px';
     });
 
     fullBtn.addEventListener('click', () => {
@@ -3166,4 +3229,8 @@
   </script>
 </body>
 </html>
+
+
+
+
 
